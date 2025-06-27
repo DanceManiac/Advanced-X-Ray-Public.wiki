@@ -1,0 +1,402 @@
+# Изменения в Lua-скриптах и экспортах из движка
+
+## Новые функции для работы с актором
+
+### Состояния актора
+- `db.actor:hangover` - работа с похмельем
+- `db.actor.narcotism` - работа с наркозависимостью
+- `db.actor.withdrawal` - работа с ломкой
+- `db.actor.alcohol` - работа с алкоголем
+
+### Управление временем
+- `level.set_global_time_factor(<float>)` - установить скорость течения времени
+- `level.get_global_time_factor()` - получить текущую скорость течения времени
+
+### Управление вводом
+- `game.only_allow_movekeys(true/false)` - заблокировать все кнопки, кроме управления
+- `game.only_movekeys_allowed` - включена ли блокировка кнопок
+- `game.set_actor_allow_ladder(true/false)` - разрешить использование лестниц героем
+- `game.actor_ladder_allowed` - разрешено ли использование лестниц
+
+### Управление оружием
+- `hide_weapon(<int>)` - теперь имеет два режима работы:
+  - `0` - прятать всё
+  - `1` - прятать всё, кроме 3D КПК
+  - Если аргументы пустые - считается как 0
+- `restore_weapon(<int>)` - теперь имеет два режима работы:
+  - `0` - достать всё
+  - `1` - достать всё, кроме 3D КПК
+  - Если аргументы пустые - считается как 0
+
+### Блокировка передвижения
+- `level.block_actor_movement(<bool>)` - заблокировать передвижения
+- `level.is_actor_movement_blocked()` - заблокированы ли движения в данный момент
+
+### Управление погодой
+- `level.set_past_weather` - установить предыдущую погоду
+- `level.set_next_weather` - установить следующую погоду
+- `level.get_weather_game_time` - получить погодное время
+- `level.get_past_wdesc_execution_time`
+- `level.get_next_wdesc_execution_time`
+- `level.get_past_weather` - получить предыдущую погоду
+- `level.get_next_weather` - получить следующую погоду
+
+### Работа с артефактами
+- `set_artefact_charge_level` - установить текущий уровень заряда артефакта
+- `get_artefact_charge_level` - получить текущий уровень заряда артефакта
+- `set_artefact_rank` - установить ранг артефакта
+- `get_artefact_rank` - получить ранг артефакта
+
+### Фильтры и устройства
+- `set_filter_condition` - установить чистоту фильтра
+- `get_filter_condition` - получить чистоту фильтра
+- `game.get_devices_psy_factor()` - получить текущий уровень помех девайса
+- `game.set_devices_psy_factor(<float>)` - установить уровень помех девайса
+
+### Лазерные целеуказатели и фонари
+- `weapon_is_laser_designator` - проверяет, присоединён ли к оружию ЛЦУ
+- `weapon_laser_designator_status` - возвращает текущий laser_designator_status оружия
+- `cast_LaserDesignator` - кастует ЛЦУ
+- `is_laser_designator` - проверяет, является ли предмет лазерным целеуказателем
+- `weapon_is_tactical_torch` - проверяет, присоединён ли к оружию тактический фонарь
+- `weapon_tactical_torch_status` - возвращает текущий tactical_torch_status оружия
+- `cast_TacticalTorch` - кастует тактический фонарь
+- `is_tactical_torch` - проверяет, является ли предмет тактическим фонарём
+
+### Управление сохранениями
+- `game.set_lock_saves(<bool>)` - заблокировать/разблокировать сохранение игры
+- `game.get_saves_lock_status()` - получить текущий статус блокировки сохранений
+
+### Системная информация
+- `GetAxrPlatform()` - получить текущую архитектуру движка в формате строки
+
+## Скриптовый апдейтер пролёта пуль около актора
+
+Для включения функционала, в `mfs_functions.script` необходимо создать функцию `on_play_whine_sound`. Внутри функции можно реализовывать то, что должно происходить при свисте пули, пролетающей мимо актора.
+
+## Скриптовые проверки классов
+
+### Из Call of Chernobyl:
+- `is_entity_alive`
+- `is_inventory_item`
+- `is_inventory_owner`
+- `is_actor`
+- `is_custom_monster`
+- `is_weapon`
+- `is_outfit`
+- `is_helmet` (Только в ЗП режиме)
+- `is_scope`
+- `is_silencer`
+- `is_grenade_launcher`
+- `is_weapon_magazined`
+- `is_space_restrictor`
+- `is_stalker`
+- `is_anomaly`
+- `is_monster`
+- `is_trader`
+- `is_hud_item`
+- `is_artefact`
+- `is_ammo`
+- `is_weapon_gl`
+- `is_inventory_box`
+
+### Новые проверки:
+- `is_food`
+- `is_detector`
+- `is_anomaly_detector`
+- `is_torch`
+- `is_antigas_filter`
+
+## Скриптовые коллбеки из Call of Chernobyl
+
+- `hud_animation_end` - окончание HUD анимации
+- `key_press` - нажатие клавиши
+- `key_release` - отпускание клавиши
+- `key_hold` - удержание клавиши
+- `mouse_move` - движение мыши
+- `mouse_wheel` - колёсико мыши
+- `weapon_fired` - стрельба из оружия
+- `weapon_jammed` - клин оружия
+- `weapon_zoom_in` - вход в зум
+- `weapon_zoom_out` - выход из зума
+- `weapon_magazine_empty` - пустой магазин
+- `item_to_belt` - перенос предмета на пояс
+- `item_to_slot` - перенос предмета в слот
+- `item_to_ruck` - перенос предмета в рюкзак
+- `on_foot_step` - шаг
+- `on_actor_jump` - прыжок ГГ
+
+## Функционал скриптового транспорта
+
+Теперь транспорт поддерживает логические схемы.
+
+Пример логики:
+```ini
+[logic]
+active = ph_car@fire
+
+[ph_car@fire]
+path_walk = pri_wave3_btr_walk
+path_fire = pri_wave3_btr_look
+fire_repeat = inf
+auto_fire = true
+on_target_vis = actor | ph_car@fight_actor2
+on_death_info = pri_wave3_btr_dead
+on_signal = arrived | ph_car@hunt_actor %+pri_wave3_btr_arrived%
+```
+
+# Новые скриптовые методы и функции
+
+## Метод `is_weapon_shooting()`
+Проверяет, стреляет ли NPC в данный момент.
+
+### Пример использования:
+```lua
+function npc_shoot(actor, npc)
+    return npc:is_weapon_shooting()
+end
+```
+
+Возвращает true, если NPC ведет стрельбу.
+
+## Отладочная система `Log1`
+### Настройка дебаг-логирования
+```lua
+-- В _g.script заменить:
+function printf(fmt,...)
+    log1(string.format(fmt, ...))  -- было: log(...)
+end
+
+-- Настройка отслеживаемых скриптов:
+local scripts_to_print = {
+    "your_script1",
+    "important_script2"
+    -- Удалить ненужные
+}
+```
+
+### Пример использования
+
+log1("Debug message")  -- Вывод сообщения
+log1(variable)         -- Логирование переменной
+
+**Метод is_ActorHide()** - Проверка что ГГ в укрытии (помещении)
+`local check_hide = db.actor:is_ActorHide()`
+
+**Работа с порционными предметами**  
+`obj:get_portions_num()` - Получить текущее кол-во порций  
+`obj:set_portions_num(u32)` - Установить кол-во порций (u32 - число)
+
+**Смена имени ГГ**  
+```lua
+local new_name = game.translate_string("st_name")
+db.actor:set_character_name(new_name)
+local sobj = alive():object(db.actor:id())
+local trader = sobj:get_trader()
+trader.character_name = new_name
+```
+
+**Возможность устанавливать иконку ГГ через скрипты**
+`db.actor:set_character_icon("название_иконки")`
+
+# Работа с перекрестием прицела
+
+## Основные методы
+`level.get_target_obj()` - возвращает объект, в который сейчас целится игрок (или nil)  
+`level.get_target_dist()` - возвращает расстояние до цели в метрах
+
+Пример:
+```lua
+local sects = {"m_controller_e","m_controller_normal","controller_tubeman",}
+local s_obj = level.get_target_obj()
+if s_obj and s_obj:id() then
+    sect = s_obj:section()
+    local len = #sects
+    for i = len, 1, -1 do 
+        if sects[i] == sect then
+            <<действие>>
+        end
+    end
+end
+```
+
+# Методы работы с переносимым весом
+
+## Базовые параметры веса
+`get_actor_max_weight()` - получить максимальный переносимый вес  
+`set_actor_max_weight(value)` - установить максимальный переносимый вес  
+
+## Параметры передвижения  
+`get_actor_max_walk_weight()` - получить вес, при котором ГГ не может ходить  
+`set_actor_max_walk_weight(value)` - установить вес, при котором ГГ не может ходить  
+
+## Дополнительные модификаторы  
+`get_additional_max_weight()` - получить добавляемый предел веса  
+`set_additional_max_weight(value)` - установить добавляемый предел веса  
+
+`get_additional_max_walk_weight()` - получить добавляемый предел веса для ходьбы  
+`set_additional_max_walk_weight(value)` - установить добавляемый предел веса для ходьбы  
+
+## Текущие значения  
+`get_total_weight()` - получить текущий вес в инвентаре  
+`weight()` - получить вес предмета  
+
+### Пример использования:
+```lua
+-- Установка новых лимитов
+db.actor:set_actor_max_weight(80)
+db.actor:set_actor_max_walk_weight(70)
+
+-- Проверка текущего веса
+local current_weight = db.actor:get_total_weight()
+```
+
+# Управление вводом через скрипты
+
+## Имитация нажатия клавиш
+`send_event_key_press(key)` - имитирует нажатие клавиши  
+`send_event_key_release(key)` - имитирует отпускание клавиши  
+`send_event_key_hold(key)` - имитирует зажатие клавиши  
+`send_event_mouse_wheel(key)` - имитирует прокрутку колеса мыши  
+
+## Блокировка действий игрока
+```lua
+-- Блокировка стрельбы
+level.block_player_action(key_bindings.kWPN_FIRE)
+
+-- Разблокировка стрельбы
+level.unblock_player_action(key_bindings.kWPN_FIRE)
+```
+
+## Блокировка консольных команд
+
+```lua
+-- Запрет выполнения команды
+disable_command("command_name")
+
+-- Разрешение выполнения команды
+enable_command("command_name")
+```
+
+## Возможность создания новых вкладок в КПК
+
+Пример в gamedata\scripts\pda.script. Функция `set_active_subdialog`.
+
+## Метод SetHint(string) 
+- Устанавливает текст подсказки.
+
+# Методы level.patrol_path_add() и level.patrol_path_remove()
+
+`level.patrol_path_remove(patrol_name)` - удаляет путь с указанным именем. Используется для удаления путей, добавленных через `level.patrol_path_add()`.
+
+## Пример использования:
+
+```lua
+db.test_path = CPatrolPath()
+db.test_path:add_point(db.actor:position())
+local pp = db.test_path:point(0)
+log3("dsh: level_vertex_id = %s", pp.m_level_vertex_id)
+log3("dsh: test_path = %s", level.patrol_path_exists("test_path"))
+level.patrol_path_add("test_path", db.test_path)
+log3("dsh: test_path = %s", level.patrol_path_exists("test_path"))
+local path = patrol("test_path")
+log3("dsh: level_vertex_id = %s", path:level_vertex_id(0))
+level.patrol_path_remove("test_path")
+```
+
+# Проигрывание скриптовых функций при взаимодействии с КПК (из ЗП)
+
+## Настройка предмета
+В секции предмета класса `D_PDA` добавить:
+```ini
+play_function = script_file_name.your_func
+```
+
+## Реализация функции
+
+В скриптовом файле:
+
+```lua
+function your_func()
+    xr_sound.set_sound_play(db.actor:id(), "snd_from_themes")
+end
+```
+
+## Требования к sound theme
+
+В секции звуковой темы необходимо указать:
+
+```ini
+shuffle = rnd
+npc_prefix = false
+play_always = true
+idle = 0,0,3
+```
+
+# Метод reload_damage_and_animations для CBaseMonster
+
+**reload_damage_and_animations()** - перезагружает анимации и секцию damage монстра. Используется при скриптовой смене визуала монстра.
+
+Пример использования:
+```lua
+function reload(actor, npc, p)
+    npc:reload_damage_and_animations()
+end
+```
+
+**Примечания:**
+- Вызывается для NPC-монстров
+- Обязателен после изменения визуала
+- Перезагружает все связанные анимации и параметры урона
+- Работает только для объектов класса CBaseMonster
+
+# Скриптовый апдейтер стрельбы ГГ
+Функция `on_actor_shoot` в `mfs_functions.script` - если отсутствует, система игнорируется.
+
+# Работа с вертексами
+
+### Метод `level.nearest_vertex_id(Fvector)`
+Возвращает ближайший level_vertex_id к указанной позиции (через перебор всех вертексов).
+
+### Метод `cross_table():vertex(lvid):game_vertex_id()`
+Для заданного level_vertex_id возвращает соответствующий game_vertex_id (работает только для текущей локации).
+
+**Пример использования:**
+```lua
+local gv = cross_table():vertex(lv):game_vertex_id()
+```
+
+**Особенности:**
+- `level.nearest_vertex_id` требует точный `Fvector` в качестве параметра
+- Преобразование вертексов работает только в рамках текущего уровня
+- Для корректной работы методов требуется загруженная cross-таблица локации
+
+### Методы `level.valid_vertex_id()` и `level.vertex_count()`:
+
+**level.valid_vertex_id(вертекс)**  
+Проверяет валидность указанного вертекса  
+Возвращает: true/false
+
+**level.vertex_count()**  
+Возвращает общее количество вертексов на уровне  
+Возвращает: число
+
+### Примеры использования:
+```lua
+-- Проверка вертекса
+if level.valid_vertex_id(my_vertex) then
+    -- Действия с валидным вертексом
+end
+
+-- Получение количества вертексов
+local total_vertices = level.vertex_count()
+```
+
+## Скриптовые коллбэки
+
+**action_wpn_fire**  
+Коллбэк, вызываемый при стрельбе из оружия
+
+---
+
+[◄ На главную](./Home)
