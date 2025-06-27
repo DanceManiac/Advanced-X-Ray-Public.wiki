@@ -8,6 +8,10 @@
 4. [Анимации действий](./mfs_actions_animations) (`configs/mfs_team/mfs_actions_animations.ltx`)
 5. [Система пси-здоровья и сонливости](./psy_health_system)
 
+**Примечание:**  
+- Пресеты шейдеров находятся в `configs\mfs_team\shaders_presets\` (Enchanted Shaders/Оригинал) 
+- Настройки цветокоррекции находятся в `configs\mfs_team\color_drag_settings\`
+
 ---
 
 [◄ На главную](./Home)
