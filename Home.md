@@ -16,7 +16,7 @@
 - [Информатор позиций](./PositionInformer)
 - [Редактор HUD](./HUDEditor)
 - [Lua](./Scripting)
-- [Пользовательский интерфейс](./XMLChanges)
+- [Возможности XML документов](./XMLChanges)
 
 ### 3. Игровые системы
 - [Погода](./Weather)
