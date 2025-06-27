@@ -1,4 +1,4 @@
-# Файл конфигурации: `configs/mfs_team/adv_xr_params.ltx`
+# Основной файл конфигурации: `configs/mfs_team/adv_xr_params.ltx`
 
 ## Секция `[global]`
 
@@ -189,4 +189,4 @@
 
 ---
 
-[◄ На главную](./Home)
+[◄ Назад](./Configuration)
