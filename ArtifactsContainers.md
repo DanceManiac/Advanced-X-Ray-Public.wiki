@@ -21,9 +21,9 @@ container_size = <int>  ; Вместительность контейнера (�
 
 ```xml
 <artefacts_inside
-    max_af_count="5"
-    scale="1.0" 
-    inc_height="3"
+    max_af_count="<int>"
+    scale="<float>" 
+    inc_height="<int>"
 />
 ```
 
