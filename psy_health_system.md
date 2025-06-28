@@ -51,4 +51,4 @@ db.actor.psy_health = <float>
 
 ---
 
-[◄ Назад](./Configuration)
+[◄ На главную](./Home)
