@@ -32,6 +32,7 @@
 | `sleepeness_restore_speed` | float | На сонливость |
 | `alcoholism_restore_speed` | float | На алкоголизм |
 | `narcotism_restore_speed` | float | На наркозависимость |
+| `psy_health_restore_speed` | float | На пси-здоровье |
 
 **Примечания:**
 1. Положительные значения - восстановление, отрицательные - ухудшение
