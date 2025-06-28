@@ -54,15 +54,15 @@
 
 | Параметр | Тип | Значение по умолчанию | Описание |
 |----------|-----|-----------------------|----------|
-| `enable_knife_slot` | `bool` | `false` | Активация специального слота для ножа |
-| `enable_binocular_slot` | `bool` | `false` | Активация специального слота для бинокля |
-| `enable_torch_slot` | `bool` | `false` | Активация специального слота для фонарика |
-| `enable_backpack_slot` | `bool` | `false` | Активация специального слота для рюкзака |
-| `enable_second_helmet_slot` | `bool` | `false` | Активация слота для второго шлема |
-| `enable_dosimeter_slot` | `bool` | `false` | Активация слота для дозиметра |
-| `enable_pants_slot` | `bool` | `false` | Активация слота для штанов |
-| `enable_pda_slot` | `bool` | `false` | Активация слота для КПК |
-| `enable_pistol_slot` | `bool` | `false` | Активация слота для пистолета |
+| `enable_knife_slot` | `bool` | `false` | Отображение слота для ножа |
+| `enable_binocular_slot` | `bool` | `false` | Отображение слота для бинокля |
+| `enable_torch_slot` | `bool` | `false` | Отображение слота для фонарика |
+| `enable_backpack_slot` | `bool` | `false` | Отображение специального слота для рюкзака |
+| `enable_second_helmet_slot` | `bool` | `false` | Отображение слота для второго шлема |
+| `enable_dosimeter_slot` | `bool` | `false` | Отображение слота для дозиметра |
+| `enable_pants_slot` | `bool` | `false` | Отображение слота для штанов |
+| `enable_pda_slot` | `bool` | `false` | Отображение слота для КПК |
+| `enable_pistol_slot` | `bool` | `false` | Отображение слота для пистолета |
 | `artefacts_count` | `int` | `5` | Количество доступных слотов для артефактов |
 
 **Важные примечания:**
