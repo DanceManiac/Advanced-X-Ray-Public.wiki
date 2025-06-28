@@ -9,6 +9,7 @@
 | `power_loss` | float | Нет | Расход сил при использовании |
 | `additional_inventory_weight` | float | Нет | Влияние на максимальный переносимый вес |
 | `additional_inventory_weight2` | float | Нет | Влияние на предельный переносимый вес |
+| `inventory_capacity` | float | Нет | Добавляемая вместимость |
 
 ## Параметры восстановления
 
