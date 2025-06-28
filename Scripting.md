@@ -397,6 +397,98 @@ local total_vertices = level.vertex_count()
 **action_wpn_fire**  
 Коллбэк, вызываемый при стрельбе из оружия
 
+# Кастомные таймеры
+
+## Общее описание
+Кастомные таймеры позволяют создавать скриптовыми методами неограниченное количество таймеров под разные цели и задачи.
+
+## Методы работы с таймерами
+
+### Создание таймера
+```lua
+level.create_custom_timer("НазваниеТаймера", время, режим)
+```
+- Название таймера - любая строка на латинице
+- Время - целочисленный аргумент
+- Режимы:
+  - 0: миллисекунды (по умолчанию)
+  - 1: секунды
+  - 2: минуты
+  - 3: часы
+
+### Управление таймерами
+```lua
+level.start_custom_timer("НазваниеТаймера", время, режим)
+```
+- Запускает таймер
+- Если время и режим не указаны - использует предыдущие настройки
+
+```lua
+level.stop_custom_timer("НазваниеТаймера")
+```
+- Останавливает таймер
+
+```lua
+level.reset_custom_timer("НазваниеТаймера")
+```
+- Сбрасывает таймер
+
+```lua
+level.delete_custom_timer("НазваниеТаймера")
+```
+- Полностью удаляет таймер
+
+```lua
+level.get_custom_timer("НазваниеТаймера")
+```
+- Возвращает текущее значение таймера
+
+## Обработка завершения таймера
+После окончания работы таймера вызывается функция из `mfs_functions.script`:
+
+```lua
+function on_custom_timer_end(name)
+```
+- name - название завершившегося таймера
+- Внутри функции нужно проверять name и выполнять соответствующие действия
+
+## Примеры использования
+
+### Создание таймеров
+```lua
+function create_timers()
+    level.create_custom_timer("TestTimer1", 50000)
+    level.create_custom_timer("TestTimer2", 120, 1)
+    level.create_custom_timer("TestTimer3", 10, 2)
+    level.create_custom_timer("TestTimer4", 8, 3)
+end
+```
+
+### Запуск таймеров
+```lua
+function start_timers()
+    level.start_custom_timer("TestTimer1")
+    level.start_custom_timer("TestTimer2")
+    level.start_custom_timer("TestTimer3")
+    level.start_custom_timer("TestTimer4")
+end
+```
+
+### Обработка завершения
+```lua
+function on_custom_timer_end(name)
+    if (name == "TestTimer1") then
+        -- Действия для TestTimer1
+    elseif (name == "TestTimer2") then
+        -- Действия для TestTimer2
+    elseif (name == "TestTimer3") then
+        -- Действия для TestTimer3
+    elseif (name == "TestTimer4") then
+        -- Действия для TestTimer4
+    end
+end
+```
+
 ---
 
 [◄ На главную](./Home)
