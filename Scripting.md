@@ -7,6 +7,7 @@
 - `db.actor.narcotism` - работа с наркозависимостью
 - `db.actor.withdrawal` - работа с ломкой
 - `db.actor.alcohol` - работа с алкоголем
+- `db.actor.psy_health` - работа с пси-здоровьем
 
 ### Управление временем
 - `level.set_global_time_factor(<float>)` - установить скорость течения времени
