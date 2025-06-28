@@ -40,7 +40,7 @@
 - [Транспорт](./Vehicles)
 - [КПК](./PDA)
 - [Взрывчатка](./Explosives)
-- [Детекторы артов](./ArtifactDetectors)
+- [Детекторы артефактов](./ArtifactDetectors)
 
 ### 8. Новые классы предметов
 
@@ -50,6 +50,7 @@
 - [Детекторы аномалий](./AnomalyDetectors)
 - [Фонари](./Flashlights)
 - [Ремкомплекты](./RepairKits)
+- [Контейнеры артефактов](./ArtifactsContainers)
 
 ### 8. Команды и запуск
 - [Консольные команды](./ConsoleCommands)
