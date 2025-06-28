@@ -56,6 +56,7 @@
 
 - [Анимированные действия](./AnimatedActions)
 - [Ограничение места инвентаря](./InventorySpace)
+- [Порча бустеров](./BoostersInfluence)
 
 ### 8. Команды и запуск
 - [Консольные команды](./ConsoleCommands)
