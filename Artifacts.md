@@ -33,6 +33,7 @@
 | `alcoholism_restore_speed` | float | На алкоголизм |
 | `narcotism_restore_speed` | float | На наркозависимость |
 | `psy_health_restore_speed` | float | На пси-здоровье |
+| `frostbite_restore_speed` | float | На обморожение |
 
 **Примечания:**
 1. Положительные значения - восстановление, отрицательные - ухудшение

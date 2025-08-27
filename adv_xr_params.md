@@ -29,6 +29,7 @@
 | `actor_sleepeness_enabled` | `bool` | `false` | Система потребности во сне |
 | `actor_alcoholism_enabled` | `bool` | `false` | Система алкоголизма |
 | `actor_narcotism_enabled` | `bool` | `false` | Система наркозависимости |
+| `actor_frostbite_enabled` | `bool` | `false` | Система обморожения |
 | `artefacts_degradation` | `bool` | `false` | Деградация артефактов |
 | `artefacts_degradation_mode` | `string` | `"from_belt"` | Режим деградации (`from_belt`, `from_ruck`) |
 | `enable_artefacts_ranks` | `bool` | `false` | Система рангов артефактов |

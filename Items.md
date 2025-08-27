@@ -41,16 +41,18 @@
 
 | Параметр | Тип | Описание |
 |----------|-----|----------|
-| `eat_thirst` | float | Влияние на жажду | - |
-| `eat_intoxication` | float | Влияние на интоксикацию | - |
-| `eat_sleepeness` | float | Влияние на сонливость | - |
-| `eat_alcoholism` | float | Влияние на алкоголизм |
-| `eat_hangover` | float | Влияние на похмелье |
-| `eat_narcotism` | float | Влияние на наркозависимость |
-| `eat_withdrawal` | float | Влияние на ломку |
-| `eat_drugs` | float | Влияние на наркотическое опьянение |
-| `eat_psy_health` | float | Влияние на пси-здоровье |
+| `eat_thirst` | float | Единовременное влияние на жажду |
+| `eat_intoxication` | float | Единовременное влияние на интоксикацию |
+| `eat_sleepeness` | float | Единовременное влияние на сонливость |
+| `eat_alcoholism` | float | Единовременное влияние на алкоголизм |
+| `eat_hangover` | float | Единовременное влияние на похмелье |
+| `eat_narcotism` | float | Единовременное влияние на наркозависимость |
+| `eat_withdrawal` | float | Единовременное влияние на ломку |
+| `eat_drugs` | float | Единовременное влияние на наркотическое опьянение |
+| `eat_psy_health` | float | Единовременное влияние на пси-здоровье |
+| `eat_frostbite` | float | Единовременное влияние на обморожение |
 | `boost_time_factor` | float | Модификатор времени действия бустеров |
+| `boost_frostbite_restore` | float | Долгоиграющее влияние на обморожение |
 
 ## HUD параметры еды
 

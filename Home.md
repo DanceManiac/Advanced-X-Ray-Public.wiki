@@ -6,6 +6,7 @@
 
 ### 1. Ядро движка
 - [Список изменений](./Changelog)
+- [Базовые системы](./CoreSystems)
 - [Конфигурация](./Configuration)
 - [Обработка ошибок](./BugTrap)
 - [Discord RPC](./DiscordRPC)
@@ -37,6 +38,7 @@
 - [Броня](./Armor)
 - [Артефакты](./Artifacts)
 - [Аномалии](./Anomalies)
+- [Игровые персонажи](./Stalkers)
 - [Монстры](./Mutants)
 - [Транспорт](./Vehicles)
 - [КПК](./PDA)
@@ -59,7 +61,9 @@
 - [Ограничение места инвентаря](./InventorySpace)
 - [Порча бустеров](./BoostersInfluence)
 - [Поддержка энциклопедии](./EncSupport)
-- [Система пси-здоровья и сонливости](./psy_health_system)
+- [Система пси-здоровья и сонливости](./PsyHealthSystem)
+- [Система обморожения](./FrostbiteSystem)
+- [Температура воздуха и её влияние](./TemperatureSystem)
 - [Прочее](./OtherFeatures)
 
 ### 8. Команды и запуск
