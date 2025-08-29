@@ -154,6 +154,167 @@ end
 - Шрифт: `graffiti22` с выравниванием по центру
 - Локализация: Использует строки `ui_st_sleep_hint` (подсказка) и `ui_inv_sleep` (текст на кнопке)
 
+## Поддержка HUD из Зова Припяти для режима Тени Чернобыля
+
+**Авторы:** @Xottab_DUTY, @xrSimpodin
+**Статус:** Активно
+**Актуально для:** Режима "Тень Чернобыля" (engine_mode = soc)  
+
+### Описание
+
+Добавлена поддержка системы HUD из "Зова Припяти" для режима "Тень Чернобыля". Функционал позволяет использовать улучшенные модели рук и анимации из ЗП в рамках ТЧ-режима.
+
+### Требования для активации
+
+#### 1. Ресурсы
+- Модели рук и оружия от Зова Припяти
+- Анимации худа от Зова Припяти
+- HUD-секции из Зова Припяти
+- Текстуры и материалы в соответствующем формате
+
+#### 2. Конфигурация actor.ltx
+```ini
+[actor_hud]
+hands_position             = 0.0, 0.0, 0.0
+hands_orientation          = 0.0, 0.0, 0.0
+item_position              = 0.0, 0.0, 0.0
+item_orientation           = 0.0, 0.0, 0.0
+
+[actor_hud_0]
+; базовые настройки худа
+```
+
+#### 3. Настройка брони
+В секции брони необходимо добавить:
+```ini
+player_hud_section = section_name_hud
+```
+
+#### 4. Конфигурация оружия
+Для оружия требуется указать или заменить HUD-секцию на вариант, подходящий к Зову Припяти:
+```ini
+[wpn_ak74]
+...
+hud_section = wpn_hud_ak74
+
+[wpn_hud_ak74]
+...
+```
+
+### Пример полной настройки
+
+#### actor.ltx
+```ini
+[actor_hud]
+hands_position             = 0.0, -0.05, 0.1
+hands_orientation          = 0.0, 0.0, 0.0
+
+[actor_hud_0]
+item_position              = 0.0, 0.0, 0.0
+item_orientation           = 0.0, 0.0, 0.0
+```
+
+#### Броня (outfit.ltx)
+```ini
+[novice_outfit]
+...
+player_hud_section         = actor_hud_0
+```
+
+#### Оружие (wpn_ak74.ltx)
+```ini
+[wpn_ak74]
+...
+hud_section                = wpn_hud_ak74
+
+[wpn_hud_ak74]
+zoom_hide_crosshair        = true
+attach_place_idx        = 0
+item_visual                = dynamics\weapons\wpn_ak74\wpn_ak74_hud.ogf
+
+hands_position				= -0.120500,-0.180999,0.132501
+hands_orientation			= -2.599998,0.000000,-2.549999
+
+hands_position_16x9				= -0.119500,-0.199000,0.091000
+hands_orientation_16x9			= -0.750000,1.700000,-4.199999
+
+item_position				= 0.004111,0.008527,-0.005906
+item_orientation			= -15.488927,-3.320898,367.220154
+
+shell_point                = 0.017,0.054,0.17
+shell_dir               = 0.0, 1.0, 0.0
+shell_bone                = wpn_body
+
+fire_point			= 0,0.042,0.684
+fire_bone                            = wpn_body
+fire_point2                        = 0.0,-0.011,0.553
+fire_bone2                = wpn_body
+
+anm_show						= ak74_draw
+anm_hide                = ak74_holster
+anm_idle                = ak74_idle
+anm_idle_sprint         = ak74_idle_sprint
+anm_idle_moving         = ak74_idle_moving
+anm_shots               = ak74_shoot
+anm_reload              = ak74_reload
+anm_idle_aim            = ak74_idle_aim
+
+anm_switch              = ak74_switch_off           ;abakan_switch_off
+anm_switch_g            = ak74_switch_on           ;abakan_switch_on
+anm_bore                = ak74_idle_bore
+
+anm_hide_w_gl           = ak74_holster_w_gl
+anm_show_w_gl           = ak74_draw_w_gl
+anm_idle_w_gl           = ak74_idle_w_gl
+anm_shots_w_gl          = ak74_shoot_w_gl
+anm_reload_w_gl         = ak74_reload_w_gl
+anm_idle_w_gl_aim       = ak74_idle_aim_w_gl
+anm_idle_sprint_w_gl    = ak74_idle_sprint_w_gl
+anm_idle_moving_w_gl    = ak74_idle_moving_w_gl
+anm_bore_w_gl           = ak74_idle_bore_w_gl
+
+anm_show_g              = ak74_draw_w_gl							;abakan_draw_grenade
+anm_hide_g              = ak74_holster_w_gl						;abakan_holster_grenade
+anm_idle_g              = ak74_idle_w_gl							;abakan_idle_grenade
+anm_reload_g            = ak74_reload_grenade
+anm_idle_g_aim          = ak74_idle_aim_w_gl						;abakan_idle_grenade
+anm_shots_g             = ak74_shoot_grenade
+anm_idle_sprint_g       = ak74_idle_sprint_w_gl					;abakan_idle_sprint_grenade
+anm_idle_moving_g       = ak74_idle_moving_w_gl					;abakan_idle_moving_grenade
+anm_bore_g              = ak74_idle_bore_w_gl
+
+
+aim_hud_offset_pos				= -0.101500,0.012500,-0.018000
+aim_hud_offset_rot				= -0.032500,-0.032500,0.020000
+
+aim_hud_offset_pos_16x9                = -0.101500,0.033500,0.029000
+aim_hud_offset_rot_16x9				= 0.002500,-0.002500,-0.007500
+
+gl_hud_offset_pos               = 0,0,0;-0.053000,-0.059000,0.000000
+gl_hud_offset_rot               = 0,0,0;-0.145000,0.000000,0.000000
+
+gl_hud_offset_pos_16x9            = 0,0,0;-0.130000,0.003500,0.000500
+gl_hud_offset_rot_16x9            = 0,0,0;0.052500,0.045000,-0.010000
+
+lean_hud_offset_pos        = 0,0,0
+lean_hud_offset_rot        = 0,0,0
+```
+
+### Особенности реализации
+
+### Рекомендации по использованию
+
+#### Для модмейкеров
+1. Начинайте с базового оружия из ЗП
+2. Постепенно добавляйте кастомные модели
+3. Тестируйте каждое изменение на предмет артефактов
+4. Создавайте бэкапы конфигураций
+
+#### Для игроков
+- Используйте только проверенные наборы ресурсов
+- Отключайте функционал при возникновении проблем
+- Сообщайте о найденных багах разработчикам
+
 ---
 
 [◄ На главную](./Home)

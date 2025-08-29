@@ -4,7 +4,7 @@
 
 | Параметр | Тип | Значение по умолчанию | Описание |
 |----------|-----|-----------------------|----------|
-| `engine_mode` | `string` | `"cop"` | Режим работы движка (`"cop"` - Зов Припяти, `"cs"` - Чистое Небо) |
+| `engine_mode` | `string` | `"cop"` | Режим работы движка (`"cop"` - Зов Припяти, `"cs"` - Чистое Небо), `"soc"` - Тень Чернобыля |
 | `discord_app_id` | `uint64` | `745606008499601438` | ID приложения Discord Rich Presence |
 | `discord_show_task` | `bool` | `true` | Отображение текущего квеста в Discord |
 | `ls_tips_enabled` | `bool` | `true` | 100 советов по выживанию в Зоне |
@@ -50,6 +50,9 @@
 | `enable_food_rotting` | `bool` | `false` | Порча еды со временем |
 | `ogse_weapons_zoom_system` | `bool` | `false` | OGSE система зума |
 | `enable_quick_throw_grenades` | `bool` | `true` | Быстрый бросок гранат |
+| `disable_stopping_empty` | `bool` | `true` | Вкл.\выкл. отключение стоппинга, если руки пусты (Только ТЧ-режим) |
+| `disable_stopping_bolt` | `bool` | `true` | Вкл.\выкл. отключение стоппинга, если в руке болт (Только ТЧ-режим) |
+| `disable_stopping_grenade` | `bool` | `true` | Вкл.\выкл. отключение стоппинга, если в руке граната (Только ТЧ-режим) |
 
 ## Секция `[inventory]`
 
