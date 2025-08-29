@@ -17,6 +17,7 @@
 - [Редактор погоды](./WeatherEditor)
 - [Информатор позиций](./PositionInformer)
 - [Редактор HUD](./HUDEditor)
+- [Меню спавна](./SpawnMenu)
 - [Lua](./Scripting)
 - [Возможности XML документов](./XMLChanges)
 
