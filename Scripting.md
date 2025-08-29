@@ -9,6 +9,18 @@
 - `db.actor.alcohol` - работа с алкоголем
 - `db.actor.psy_health` - работа с пси-здоровьем
 - `db.actor.frostbite` - работа с обморожением
+- `db.actor:actor_moving_state` - получить текущее состояния тела
+- `db.actor:is_actor_normal` - проверка на обычное состояние
+- `db.actor:is_actor_crouch` - проверка на присест
+- `db.actor:is_actor_creep` - проверка на низкий присест
+- `db.actor:is_actor_climb` - проверка нахождения на лестнице
+- `db.actor:is_actor_walking` - проверка на ходьбу
+- `db.actor:is_actor_running` - проверка на бег
+- `db.actor:is_actor_sprinting` - проверка на спринт
+- `db.actor:is_actor_crouching` - проверка на движение в присяде
+- `db.actor:is_actor_creeping` - проверка на движение в низком присяде
+- `db.actor:is_actor_climbing` - проверка на карапканье по лестнице
+- `db.actor:is_actor_moving` - проверка на движение в принципе
 
 ### Управление временем
 - `level.set_global_time_factor(<float>)` - установить скорость течения времени
@@ -74,6 +86,20 @@
 
 ### Отладочные проверки
 - `level.is_developer()` - проверяет, активирован ли режим разработчика
+
+### Методы предметов инвентаря
+
+- `is_quest_item` - вернёт true, если в секции предмета указано `quest_item = true`. Вызывается от объекта предмета.
+
+**Пример:**
+
+```lua
+function on_item_use(item)
+	if item:is_quest_item() then
+		-- Действие, если предмет квестовый
+	end
+end
+```
 
 ### Проверки действий NPC
 
@@ -183,7 +209,7 @@ on_death_info = pri_wave3_btr_dead
 on_signal = arrived | ph_car@hunt_actor %+pri_wave3_btr_arrived%
 ```
 
-## Модифицированная функция start_particles
+## Модифицированный метод start_particles
 
 ### Описание
 
@@ -196,6 +222,10 @@ on_signal = arrived | ph_car@hunt_actor %+pri_wave3_btr_arrived%
 | **auto_stop** | `bool` | Автоматическая остановка частиц | false |
 | **hud_mode** | `bool` | Установка HUD-режима | false |
 | **ignore_playing** | `bool` | Игнорирование уже играющих партиклов | false |
+
+## Прочие модифицированные методы
+
+- Метод `play_sound` теперь возвращает `float` значение длинны звука в миллисекундах.
 
 # Новые скриптовые методы и функции
 

@@ -89,6 +89,7 @@
 | `enable_hud_used_item_text` | `bool` | `true` | Отображение уведомлений об использовании предметов |
 | `enable_pda_info_icons` | `bool` | `false` | Иконки новых сообщений в КПК |
 | `enable_new_task_icon` | `bool` | `false` | Иконки новых заданий |
+| `show_saved_game_name` | `bool` | `false` | Вкл.\выкл. отображение имени сделанного сохранения на экране |
 
 ### Настройка панели артефактов
 Для активации панели артефактов требуется правка `configs/ui/maingame(_16).xml`:
@@ -190,6 +191,7 @@
 | `Camera_FOV` | `float` | `55.0` | Начальное поле зрения камеры |
 | `HUD_FOV` | `float` | `0.55` | Модификатор FOV для HUD |
 | `color_grading_es` | `float3` | `0.5, 0.5, 0.5` | Баланс цветокоррекции Enhanced Shaders (RGB коэффициенты) |
+| `r2_aref_strength` | `float` | `300.0` | Начальная сила альфы |
 
 ---
 

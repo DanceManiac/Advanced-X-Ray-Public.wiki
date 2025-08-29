@@ -60,6 +60,7 @@
 
 - [Анимированные действия](./AnimatedActions)
 - [Ограничение места инвентаря](./InventorySpace)
+- [Ограничение места в ящиках](./InvBoxSpace)
 - [Порча бустеров](./BoostersInfluence)
 - [Поддержка энциклопедии](./EncSupport)
 - [Система пси-здоровья и сонливости](./PsyHealthSystem)
