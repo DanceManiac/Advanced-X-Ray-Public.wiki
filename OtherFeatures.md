@@ -315,6 +315,162 @@ lean_hud_offset_rot        = 0,0,0
 - Отключайте функционал при возникновении проблем
 - Сообщайте о найденных багах разработчикам
 
+## Регулировка размера шрифтов
+
+**Описание:**
+
+Добавлена возможность регулировки размера шрифтов. Для этого можно использовать команды консоли для влияния сразу на все шрифты, или переменные в секциях шрифтов, для влияния на конкретные.
+
+### Команды консоли
+
+- `g_font_scale_x` - Регулировка размера шрифтов по ширине
+- `g_font_scale_y` - Регулировка размера шрифтов по высоте
+
+### Реализация через переменные
+
+- `scale_x` - Регулировка размера шрифта по ширине
+- `scale_y` - Регулировка размера шрифта по высоте
+
+#### Пример реализации через переменные
+
+```ini
+[ui_font_graff_32]
+scale_x = 1.0
+scale_y = 1.0
+...
+```
+
+## Система индикации типа погоды
+
+**Автор:** @DanceManiac
+**Статус:** Активно
+
+### Активация и настройка
+
+#### Конфигурация погодных циклов
+В секциях погодного цикла необходимо добавить параметр `weather_type`:
+
+```ini
+[14:00:00]
+...
+weather_type = clear
+
+[15:00:00] 
+...
+weather_type = cloudy
+
+[16:00:00]
+...
+weather_type = rainy
+
+[17:00:00]
+...
+weather_type = stormy
+
+[18:00:00]
+...
+weather_type = foggy
+```
+
+#### Добавление иконки на HUD
+Для вывода иконки на HUD интерфейс, нужно добавить соответствующий блок в файлы `ui\maingame.xml` или `ui\maingame_16.xml`:
+
+```xml
+<indicator_weather_icon x="975" y="1" width="26" height="35" stretch="1"/>
+```
+
+#### Настройка текстур иконок
+
+В файлах `ui\textures_descr` описать текстуры иконок:
+
+```ini
+ui_inGame2_WeatherTypeIcon_clear
+{
+	texture = ui\icons\weather_clear
+}
+
+ui_inGame2_WeatherTypeIcon_cloudy
+{
+	texture = ui\icons\weather_cloudy  
+}
+
+ui_inGame2_WeatherTypeIcon_rainy
+{
+	texture = ui\icons\weather_rainy
+}
+
+ui_inGame2_WeatherTypeIcon_stormy
+{
+	texture = ui\icons\weather_stormy
+}
+
+ui_inGame2_WeatherTypeIcon_foggy
+{
+	texture = ui\icons\weather_foggy
+}
+```
+
+### Lua методы
+
+#### Получение информации о погоде
+```lua
+-- Получить текущий тип погоды
+local weather_type = level.get_weather_type()
+
+-- Получить название иконки текущей погоды
+local icon_name = level.get_weather_type_icon()
+```
+
+#### Пример использования в скриптах
+```lua
+function update_weather_display()
+    local current_weather = level.get_weather_type()
+    local weather_icon = level.get_weather_type_icon()
+    
+	news_manager.send_tip(db.actor, "Текущий тип погоды: " .. tostring(current_weather), 0, weather_icon, 5000) -- Выводим на экран сообщение с названием и иконкой типа погоды
+end
+```
+
+### Редактор погоды
+
+#### Редактирование типа погоды
+В редакторе погоды добавлена возможность устанавливать и изменять параметр `weather_type` для каждого погодного цикла.
+
+### Особенности реализации
+
+#### Генерация имени иконки
+Имя текстуры иконки формируется по шаблону:
+```
+ui_inGame2_WeatherTypeIcon_<weather_type>
+```
+
+#### Кастомные типы погоды
+```ini
+[weather_radioactive]
+weather_type = radioactive
+
+[weather_anomalous]
+weather_type = anomalous
+
+[weather_psy]
+weather_type = psy_storm
+```
+
+**Примечание:**
+- Количество типов погоды и их иконок не ограничено.
+
+### Совместимость
+
+#### Обратная совместимость
+- Погодные циклы без `weather_type` работают как раньше
+- Старые конфиги не требуют изменений
+- Полная обратная совместимость
+
+# См. также
+
+[Погода](./Weather)
+[Редактор погоды](./WeatherEditor)
+
 ---
 
 [◄ На главную](./Home)
