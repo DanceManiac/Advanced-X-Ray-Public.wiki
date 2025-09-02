@@ -46,7 +46,6 @@
 | `sleepeness_infl_on_psy_health` | `bool` | `false` | Влияние сонливости на пси-здоровье |
 | `enable_limited_inventory` | `bool` | `false` | Лимитированный инвентарь |
 | `enable_limited_inv_boxes` | `bool` | `false` | Включение системы лимитированных ящиков |
-| `inventory_boxes_capacity` | `float` | `500.0` | Общий объём ящиков (по умолчанию для всех) |
 | `items_auto_volume` | `bool` | `false` | Авторасчёт объёма предметов (экспериментально) |
 | `enable_food_irradiation` | `bool` | `false` | Облучение пищи |
 | `enable_food_rotting` | `bool` | `false` | Порча еды со временем |
@@ -93,6 +92,8 @@
 | `enable_new_task_icon` | `bool` | `false` | Иконки новых заданий |
 | `show_saved_game_name` | `bool` | `false` | Вкл.\выкл. отображение имени сделанного сохранения на экране |
 | `gamesave_screenshot_size` | `u32` | `128` | Размер превью сохранений. **Не рекомендуется устанавливать значения выше 512** |
+| `disable_center_cursor_global` | `bool` | `false` | Вкл.\выкл. глобальное центрирование курсора при открытии новых диалоговых окон |
+| `disable_16_xml` | `bool` | `false` | Вкл.\выкл. глобальное отключение чтения `_16.xml` файлов в UI |
 
 ### Настройка панели артефактов
 Для активации панели артефактов требуется правка `configs/ui/maingame(_16).xml`:

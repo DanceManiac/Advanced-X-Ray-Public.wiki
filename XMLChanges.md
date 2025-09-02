@@ -358,6 +358,273 @@ wpn_sig220 = 1
 - Полная обратная совместимость с существующим функционалом
 - Поддерживается во всех режимах движка (ТЧ, ЧН, ЗП)
 
+# Система динамических иконок HUD
+
+**Автор:** @cari0us
+**Статус:** Поддерживается в режимах Зов Припяти и Чистое Небо
+
+## Активация и настройка
+
+### Основная нода панели
+Добавить в `maingame.xml` или `maingame_16.xml` внутри тега `<hud_states>`:
+
+```xml
+<indicator_line x="50" y="650" width="900" height="90" 
+                vertical="0" 
+                clr_only_one="0" 
+                clr_fixed="255" 
+                dir_left="0" 
+                dir_bottom="0" 
+                pos_shift_add="5" 
+                max_icons="10">
+</indicator_line>
+```
+
+### Параметры indicator_line
+
+| Параметр | Значение по умолчанию | Тип данных | Описание |
+|----------|----------------------|----------|----------|
+| **x, y** | 0, 0 | float | Координаты панели |
+| **width, height** | float | любые числа | Размеры области отрисовки |
+| **vertical** | 0 | int | Вертикальный режим (1 - включено) |
+| **clr_only_one** | 0 | int | Отключение градиента цветов |
+| **clr_fixed** | 255 | int | Интенсивность критического цвета |
+| **dir_left** | 0 | int | Направление справа налево |
+| **dir_bottom** | 0 | int | Направление сверху вниз |
+| **pos_shift_add** | 0 | int | Смещение между иконками |
+| **max_icons** | 50 | int | Максимальное количество иконок |
+
+## Добавление иконок статусов
+
+### Формат иконок
+Для каждого статуса добавить отдельную ноду:
+
+```xml
+<indicator_bleeding width="28" height="35" stretch="1">
+    <texture>ui_inGame2_icon_bleeding</texture>
+</indicator_bleeding>
+
+<indicator_radiation width="28" height="35" stretch="1">
+    <texture>ui_inGame2_icon_radiation</texture>
+</indicator_radiation>
+
+<indicator_hunger width="28" height="35" stretch="1">
+    <texture>ui_inGame2_icon_hunger</texture>
+</indicator_hunger>
+
+<indicator_weapon width="28" height="35" stretch="1">
+    <texture>ui_inGame2_icon_weapon</texture>
+</indicator_weapon>
+
+<indicator_psy width="28" height="35" stretch="1">
+    <texture>ui_inGame2_icon_psy</texture>
+</indicator_psy>
+```
+
+### Индикатор переполнения
+Добавить для отображения при превышении лимита:
+
+```xml
+<indicator_block_icon width="28" height="35" stretch="1">
+    <texture>ui_inGame2_blocked_indic_panel</texture>
+</indicator_block_icon>
+```
+
+## Режимы отображения
+
+### Горизонтальный режим (по умолчанию)
+```xml
+<indicator_line x="50" y="650" width="900" height="90" vertical="0">
+```
+
+### Вертикальный режим
+```xml
+<indicator_line x="50" y="650" width="90" height="400" vertical="1">
+```
+
+### Направление отрисовки
+```xml
+<!-- Справа налево -->
+<indicator_line dir_left="1">
+
+<!-- Сверху вниз -->  
+<indicator_line dir_bottom="1">
+```
+
+## Цветовые режимы
+
+### Градиентный режим (по умолчанию)
+```xml
+<indicator_line clr_only_one="0">
+```
+
+### Монохромный режим
+```xml
+<indicator_line clr_only_one="1" clr_fixed="200">
+```
+
+## Примеры конфигураций
+
+### Стандартная вертикальная панель
+```xml
+<indicator_line x="1800" y="300" width="60" height="400" 
+                vertical="1" 
+                max_icons="5" 
+                pos_shift_add="5">
+```
+
+### Горизонтальная панель
+```xml
+<indicator_line x="100" y="600" width="800" height="80" 
+                max_icons="8" 
+                pos_shift_add="10">
+```
+
+### Панель с монохромными иконками
+```xml
+<indicator_line x="100" y="600" width="800" height="80"
+                clr_only_one="1"
+                clr_fixed="220"
+                max_icons="6">
+```
+
+## Поддерживаемые индикаторы
+
+### Базовые
+- **indicator_starvation** - Голод
+- **indicator_helmet_broken** - Состояние шлема
+- **indicator_outfit_broken** - Состояние брони
+- **indicator_weapon_broken** - Состояние активного оружия
+- **indicator_overweight** - Перегруз
+- **indicator_radiation** - Облучение
+- **indicator_bleeding** - Кровотечение
+
+### Новые
+- **indicator_heating** - Индикатор тепла
+- **indicator_frostbite** - Обморожение
+- **indicator_psy_health** - Состояние пси-здоровья
+- **indicator_filter** - Состояние фильтра противогаза
+- **indicator_narcotism** - Наркозависимость
+- **indicator_alcoholism** - Алкоголизм
+- **indicator_sleepeness** - Сонливость
+- **indicator_intoxication** - Интоксикация
+- **indicator_thirst** - Жажда
+- **indicator_torch_battery** - Состояние батареи
+
+## Особенности реализации
+
+### Автоматическое позиционирование
+- Иконки автоматически располагаются друг за другом
+- Не требуется указание координат для отдельных иконок
+- Динамическое обновление при изменении количества статусов
+
+### Отказоустойчивость
+- Отсутствующие иконки игнорируются
+- Система продолжает работу при частичной конфигурации
+
+## Рекомендации по использованию
+
+### Размеры иконок
+- Соответствие стилю остального HUD
+- Единый размер для всех иконок
+
+### Количество иконок
+- Оптимально: 6-8 одновременно отображаемых иконок
+- Максимум: 10-12 для удобства восприятия
+- Использование индикатора переполнения при большом количестве статусов
+
+### Цветовая схема
+- Использование градиента для визуальной оценки серьезности статуса
+- Монохромный режим для минималистичного интерфейса
+- Согласованность с общей цветовой схемой игры
+
+----
+
+# Параметры загрузочного экрана
+
+**Авторы:** @Xottab_DUTY, @carious
+**Статус:** Активно
+
+## Описание
+Настройки загрузочного экрана экспортированы из движка в XML и теперь могут быть легко скорректированы при желании разработчика.
+
+## Конфигурация
+
+### Файл конфигурации
+`ui_mm_loading_screen.xml` - основной файл настройки загрузочного экрана
+`ui_mm_loading_screen_16.xml` - настройки для разрешения `16:9`
+
+### Основные элементы интерфейса
+
+```xml
+<!-- Фоновое изображение -->
+	<background width="1024" height="768">
+	    <auto_static x="102" y="0" width="819" height="768" stretch="1">
+	      <texture>ui_mm_loading_screen</texture>
+	    </auto_static>
+	    <auto_static x="0" y="0" width="104" height="768" stretch="1">
+		    <texture>ui_mm_loading_left_widepanel</texture>
+	    </auto_static>
+	    <auto_static x="920" y="0" width="104" height="768" stretch="1">
+		    <texture>ui_mm_loading_right_widepanel</texture>
+	    </auto_static>
+    </background>
+
+<!-- Логотип загрузки -->
+    <loading_logo x="104" y="173" width="816" height="512" stretch="1">
+    </loading_logo>
+
+<!-- Прогресс-бар -->
+    <loading_progress x="310" y="599" width="405" height="4" horz="1" min="0" max="100" pos="0" inertion="5.0">
+        <progress>
+            <texture>ui_mm_loading_progress_bar</texture>
+        </progress>
+        <min_color r="30" g="88" b="126"/>
+		<middle_color r="60" g="118" b="156"/>
+		<max_color r="90" g="148" b="186"/>
+    </loading_progress>
+
+<!-- Фон прогресс-бара -->
+    <loading_progress_background x="310" y="599" width="405" height="4">
+        <texture width="405" height="4" color="black" a="255">ui_mm_loading_progress_bar</texture>
+    </loading_progress_background>
+
+<!-- Форма прогресс-бара -->
+	<loading_progress_shape x="100" y="700" width="600" height="20">
+		<texture>ui\loading\progress_shape</texture>
+	</loading_progress_shape>
+
+<!-- Процент загрузки -->
+    <loading_progress_percent x="310" y="574" width="405" height="20" stretch="1">
+        <text align="c" r="170" g="170" b="170" a="0" font="letterica18"/>
+    </loading_progress_percent>
+
+<!-- Текущая стадия -->
+    <loading_stage x="310" y="530" width="405" height="20" stretch="1">
+        <text align="c" r="170" g="170" b="170" font="letterica18"/>
+    </loading_stage>
+
+<!-- Заголовок подсказки -->
+    <loading_header x="310" y="622" width="405" height="20" stretch="1">
+        <text align="c" r="103" g="103" b="103" font="letterica18"/>
+    </loading_header>
+
+<!-- Номер подсказки -->
+    <loading_tip_number x="310" y="658" width="405" height="20" stretch="1">
+        <text align="c" r="103" g="103" b="103" font="letterica18"/>
+    </loading_tip_number>
+
+<!-- Текст подсказки -->
+    <loading_tip x="273" y="676" width="480" height="80" complex_mode="1" stretch="1">
+        <text alignment="c" align="c" r="103" g="103" b="103" font="letterica18"/>
+    </loading_tip>
+```
+
+## Параметры системы
+
+### Консольные команды
+- `rs_loadingstages` - Отображение стадии загрузки и процента прогресса
+
 ---
 
 [◄ На главную](./Home)
