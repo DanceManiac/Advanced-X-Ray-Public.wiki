@@ -13,6 +13,7 @@
 | `additional_inventory_weight` | float | Нет | Влияние на максимальный переносимый вес |
 | `additional_inventory_weight2` | float | Нет | Влияние на предельный переносимый вес |
 | `inventory_capacity` | float | Нет | Добавляемая вместимость |
+| `radiation_protection` | float | Нет | Снижает скорость облучения бустеров при посещении радиоактивных мест. **Должен быть включен параметр `enable_food_irradiation` в `mfs_adv_xr_params.ltx`** |
 
 ## Параметры восстановления
 

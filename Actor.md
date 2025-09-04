@@ -79,6 +79,8 @@
 | `psy_health_health_v` | float | 0.0 | Скорость снижения здоровья при низком пси-здоровье (рекомендуется 0.005) |
 | `cold_steam_particle_bone` | string | - | <название_кости> - имя кости, к которой будет привязан партикл. jaw_1 по умолчанию. |
 | `cold_steam_particle_name` | string | - | <путь_до_партикла> - партикл, который будет проигрываться. generic_sigarets по умолчанию. |
+| `jump_weight_factor` | float | 4.0 | Коэффициент влияния веса на прыжок. **Должен быть включен параметр `jump_and_speed_weight_calc` в `mfs_adv_xr_params.ltx`** |
+| `speed_weight_factor` | float | 8.0 | Коэффициент влияния веса на скорость передвижения. **Должен быть включен параметр `jump_and_speed_weight_calc` в `mfs_adv_xr_params.ltx`** |
 
 ## Влияние навыков (секция **[skills_influence]**)
 

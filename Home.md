@@ -19,8 +19,12 @@
 - [Редактор HUD](./HUDEditor)
 - [Редактор аттачей персонажей](./PersonAttachesEditor)
 - [Меню спавна](./SpawnMenu)
+- [Отладчик UI](./UIDebugger)
 - [Lua](./Scripting)
+- [Маркеры анимаций](./MotionMarks)
 - [Возможности XML документов](./XMLChanges)
+- [Система игровых диалогов](./DialogsChanges)
+- [Визуальные эффекты и рендеринг](./Rendering)
 
 ### 3. Игровые системы
 - [Погода](./Weather)
