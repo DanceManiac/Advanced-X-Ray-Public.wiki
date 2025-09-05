@@ -63,6 +63,7 @@
 | `enable_binocular_slot` | `bool` | `false` | Отображение слота для бинокля |
 | `enable_torch_slot` | `bool` | `false` | Отображение слота для фонарика |
 | `enable_backpack_slot` | `bool` | `false` | Отображение специального слота для рюкзака |
+| `enable_helmet_slot` | `bool` | `false` | Отображение слота шлема. **Только для режимов Чистого Неба и Тени Чернобыля** |
 | `enable_second_helmet_slot` | `bool` | `false` | Отображение слота для второго шлема |
 | `enable_dosimeter_slot` | `bool` | `false` | Отображение слота для дозиметра |
 | `enable_pants_slot` | `bool` | `false` | Отображение слота для штанов |
@@ -94,6 +95,7 @@
 | `gamesave_screenshot_size` | `u32` | `128` | Размер превью сохранений. **Не рекомендуется устанавливать значения выше 512** |
 | `disable_center_cursor_global` | `bool` | `false` | Вкл.\выкл. глобальное центрирование курсора при открытии новых диалоговых окон |
 | `disable_16_xml` | `bool` | `false` | Вкл.\выкл. глобальное отключение чтения `_16.xml` файлов в UI |
+| `enable_smooth_scrolling` | `bool` | `false` | Вкл.\выкл. плавный скролл |
 
 ### Настройка панели артефактов
 Для активации панели артефактов требуется правка `configs/ui/maingame(_16).xml`:
