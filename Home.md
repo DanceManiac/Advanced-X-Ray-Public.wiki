@@ -18,6 +18,7 @@
 - [Информатор позиций](./PositionInformer)
 - [Редактор HUD](./HUDEditor)
 - [Редактор аттачей персонажей](./PersonAttachesEditor)
+- [Редактор пост-процессов](./PostprocessEditor)
 - [Меню спавна](./SpawnMenu)
 - [Отладчик UI](./UIDebugger)
 - [Lua](./Scripting)
@@ -31,6 +32,7 @@
 - [Зимний режим](./WinterMode)
 - [Объемные лужи](./Puddles)
 - [Звуковая система](./LayeredSounds)
+- [Пост-процессинг](./Postprocess)
 - [Квесты](./Quests)
 
 ### 4. Персонаж и интерфейс
@@ -62,6 +64,8 @@
 - [Детекторы аномалий](./AnomalyDetectors)
 - [Ремкомплекты](./RepairKits)
 - [Контейнеры артефактов](./ArtifactsContainers)
+- [Лазерные целеуказатели](./LaserDesignators)
+- [Тактические фонари](./TacticalFlashlights)
 
 ### 7. Другое
 

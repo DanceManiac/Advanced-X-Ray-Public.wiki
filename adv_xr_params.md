@@ -239,6 +239,9 @@ models\hard = models\light
 | `HUD_FOV` | `float` | `0.55` | Модификатор FOV для HUD |
 | `color_grading_es` | `float3` | `0.5, 0.5, 0.5` | Баланс цветокоррекции Enhanced Shaders (RGB коэффициенты) |
 | `r2_aref_strength` | `float` | `300.0` | Начальная сила альфы |
+| `r4_normal_strength` | `Fvector4` | `0.25, 0.25, 0.85, 0.5` | Начальная сила карт нормалей. Может оказывать влияние на параллакс. **Fvector4: x - world, y - hud, z - terrain, w - trees** |
+| `r__tf_mipbias` | `float` | `0.0` | Начальная чёткость текстур. Значения от -0.3 до 3.0, где -0.3 - максимальная чёткость |
+<!-- | `r4_water_waves_koef` | `float` | `0.2` | Начальный коэффициент влияния ветра на воду | -->
 
 ---
 

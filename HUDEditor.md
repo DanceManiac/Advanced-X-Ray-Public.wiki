@@ -60,8 +60,8 @@
 - **overheating_smoke_point 1** - точка дыма при перегреве (x, y, z)
 
 ### Параметры коллизии HUD (если включено hud_collision_enabled)
-- **hud_collision_offset_pos 0** - позиция для коллизии (x, y, z)
-- **hud_collision_offset_rot 0** - ориентация для коллизии (x, y, z)
+- **hud_collision_offset_pos 1** - позиция для коллизии (x, y, z)
+- **hud_collision_offset_rot 1** - ориентация для коллизии (x, y, z)
 
 ## Управление
 - **Drag-контролы** - для точной настройки значений с регулируемой чувствительностью

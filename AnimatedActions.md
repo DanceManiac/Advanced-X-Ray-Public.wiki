@@ -20,8 +20,8 @@
 | `anm_use_weapon` | string | Анимация с оружием | - |
 | `anim_timing` | int | Длительность (мс), по истечении  фнарь\ПНВ переключается | `500` |
 | `single_handed_anim` | int | Тип анимации (1-одноручная) | `1` |
-| `anim_camera_effector` | string | Эффект камеры | `switch_torch` |
-| `anim_camera_effector_weapon` | string | Эффект с оружием | `switch_torch` |
+| `anim_camera_effector` | string | Путь до эффекта камеры. Стандартный эффект камеры | `camera_effects\mask.anm` |
+| `anim_camera_effector_weapon` | string | Путь до эффекта камеры с оружием. Блендинг эффект | `camera_effects\cam_eff_blend\mask.anm` |
 
 ## 2. Анимация включения ПНВ
 
@@ -43,14 +43,14 @@
 | `auto_attach_enabled` | bool | Вкл.\выкл. аттач подбираемого предмета к руке. По умолчанию false. |
 
 ### Параметры HUD секции
-| Параметр | Тип | Описание |
-|----------|-----|----------|
-| `anm_use` | string | Базовая анимация |
-| `anm_use_weapon` | string | Анимация с оружием |
-| `anm_speed` | float | Скорость анимации |
-| `anim_timing` | int | Длительность (мс), по истечении предмет подбирается |
-| `anim_camera_effector` | string | Эффект камеры |
-| `anim_camera_effector_weapon` | string | Эффект с оружием |
+| Параметр | Тип | Описание | Пример значения |
+|----------|-----|----------|-----------------|
+| `anm_use` | string | Базовая анимация | `mask` |
+| `anm_use_weapon` | string | Анимация с оружием | `mask` |
+| `anm_speed` | float | Скорость анимации | `1.0` |
+| `anim_timing` | int | Длительность (мс), по истечении предмет подбирается | `600` |
+| `anim_camera_effector` | string | Путь до эффекта камеры. Стандартный эффект камеры | `camera_effects\mask.anm` |
+| `anim_camera_effector_weapon` | string | Путь до эффекта камеры с оружием. Блендинг эффект | `camera_effects\cam_eff_blend\mask.anm` |
 
 ## Дополнительные параметры
 | Где | Параметр | Тип | Описание |
@@ -85,11 +85,11 @@
 | `anim_timing` | int | Длительность (мс), по истечении маска очищается | 150 |
 
 ### Эффекты и звуки
-| Параметр | Тип | Описание |
-|----------|-----|----------|
-| `anim_camera_effector` | string | Эффект камеры |
-| `anim_camera_effector_weapon` | string | Эффект камеры с оружием |
-| `snd_using` | string | Звук анимации |
+| Параметр | Тип | Описание | Пример значения |
+|----------|-----|----------|-----------------|
+| `anim_camera_effector` | string | Путь до эффекта камеры. Стандартный эффект камеры | `camera_effects\mask.anm` |
+| `anim_camera_effector_weapon` | string | Путь до эффекта камеры с оружием. Блендинг эффект | `camera_effects\cam_eff_blend\mask.anm` |
+| `snd_using` | string | Звук анимации | Звук анимации | `weapons\motions\lockstimes\pistol_mask_use` |
 
 **Примечания:**
 1. Для отключения анимации удалить соответствующую строку из `mfs_actions_animations.ltx`

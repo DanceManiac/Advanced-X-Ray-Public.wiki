@@ -108,13 +108,15 @@
 | `strap_orientation_alt` | Fvector3 | Поворот оружия в альт. слоте |
 | `enable_bore_dof` | bool | DoF при анимациях осмотра |
 | `enable_aim_anm_dir_dependency` | bool | Генерация анимаций по направлениям |
-| `enable_scope_aim_move_anm` | bool | Анимации движения в прицеле |
-| `enable_aim_silencer_shoot_anm` | bool | Анимации стрельбы с глушителем |
+| `enable_scope_aim_move_anm` | bool | Вкл.\выкл. дополнительные анимации движения в прицеле |
+| `enable_silencer_shoot_anm` | bool | Вкл.\выкл. дополнительные анимации стрельбы с глушителем |
+| `enable_aim_scope_anims` | bool | Вкл.\выкл. дополнительные анимации при прицеливании с прицелом. По умолчанию true.
 | `block_sil_if_gl` | bool | Блокирует установку глушителя, если установлен подствольный гранатомёт |
 | `is_revolver` | bool | Является ли оружие револьвером. Включает альтернативную логику анимаций перезарядки и клина. По умолчанию false |
 | `rpm_mode_2` | float | Скорострельность для первого выстрела или режимов стрельбы очередями |
 | `cycle_down` | bool | Снижение скорострельности после двух выстрелов |
-| `indoor_sounds_enabled` | bool | Вкл.\выкл. использование звуков стрельбы в помещениях. |
+| `indoor_sounds_enabled` | bool | Вкл.\выкл. использование звуков стрельбы в помещениях |
+| `misfire_bullet_remove` | bool | Удалять ли патрон при расклине. По умолчанию true |
 | **Для дробовиков** |-----| Оружие на классах `CWeaponShotgun` и `CWeaponAutomaticShotgun` |
 | `is_bolt_riffle` | bool | Является ли оружие болтовой винтовкой. Если параметр включен, при пустом магазине будет использоваться стандартная анимация полной перезарядки, без `tri_state_reload`. **Необходимо прописать параметры anm_reload_empty и snd_reload_empty.** По умолчанию false |
 | `only_tri_state_with_scope` | bool | В случае, если на болтовку повешен оптический прицел, будем всегда заряжать её по одному патрону через `tri_state_reload`. **Требует включения параметра `is_bolt_riffle`.** По умолчанию false |
@@ -145,15 +147,29 @@
 | Параметр | Тип | Описание |
 |----------|-----|----------|
 | `snd_reload_misfire` | string | Звук расклина оружия |
+| `snd_reload_jammed` | string | Альтернатива `snd_reload_misfire` |
+| `snd_reload_misfire_empty` | string | Звук расклина оружия, когда в магазине остаётся один патрон |
+| `snd_reload_jammed_empty` | string | Альтернатива `snd_reload_misfire_empty` |
+| **Двуствольные ружья** |-----|----------|
+| `snd_reload_misfire_0` | string | Звук расклина разряженного оружия |
+| `snd_reload_misfire_1` | string | Звук расклина оружия, когда остался один патрон |
 
 ### В HUD-секции оружия
 
 | Параметр | Тип | Описание |
 |----------|-----|----------|
 | `anm_reload_misfire` | string | Анимация расклина |
+| `anm_reload_misfire_empty` | string | Анимация расклина, когда в магазине остаётся один патрон |
+| `anm_reload_jammed` | string | Альтернатива `anm_reload_misfire` |
+| `anm_reload_jammed_empty` | string | Альтернатива `anm_reload_misfire_empty` |
 | `anm_reload_w_gl_misfire` | string | Анимация расклина для оружия с подствольником |
 | `anm_shots_when_aim` | string | Анимация стрельбы в режиме прицеливания |
 | `anm_shots_w_gl_when_aim` | string | Анимация стрельбы из подствольника в прицеле |
+| **Двуствольные ружья** |-----|----------|
+| `anm_reload_misfire_0` | string | Анимация расклина разряженного оружия |
+| `anm_reload_jammed_0` | string | Альтернатива `anm_reload_misfire_0` |
+| `anm_reload_misfire_1` | string | Анимация расклина оружия, когда остался один патрон |
+| `anm_reload_jammed_1` | string | Альтернатива `anm_reload_misfire_1` |
 
 ## Поддержка анимации заряда первого патрона (дробовики)
 
@@ -180,7 +196,64 @@
 
 | Параметр | Описание |
 |----------|----------|
-| `anm_shoot` | Базовая анимация стрельбы |
+| **Стрельба** |----------|
+| `anm_shoot` | Базовая анимация выстрела |
+| `anm_shoot_aim` | Анимация выстрела в прицеливании |
+| `anm_shoot_aim_scope` | Анимация выстрела в прицеливании через оптический прицел |
+| `anm_shoot_last` | Анимация последнего выстрела |
+| `anm_shoot_aim_last` | Анимация последнего выстрела в прицеливании |
+| `anm_shoot_aim_scope_last` | Анимация последнего выстрела в прицеливании через оптический прицел |
+| `anm_shoot_jammed` | Анимация выстрела при клине |
+| `anm_shoot_aim_jammed` | Анимация выстрела при клине в прицеливании |
+| `anm_shoot_aim_scope_jammed` | Анимация выстрела при клине в прицеливании через оптический прицел |
+| `anm_shoot_empty` | Анимация выстрела при пустом магазине |
+| `anm_shoot_aim_empty` | Анимация выстрела при пустом магазине в прицеливании |
+| `anm_shoot_aim_scope_empty` | Анимация выстрела при пустом магазине в прицеливании через оптический прицел |
+| `anm_shoot_sil` | Анимация выстрела с глушителем |
+| `anm_shoot_aim_sil` | Анимация выстрела с глушителем в прицеливании |
+| `anm_shoot_aim_scope_sil` | Анимация выстрела с глушителем в прицеливании через оптический прицел |
+| `anm_shoot_last_sil` | Анимация последнего выстрела с глушителем |
+| `anm_shoot_aim_last_sil` | Анимация последнего выстрела с глушителем в прицеливании |
+| `anm_shoot_aim_scope_last_sil` | Анимация последнего выстрела с глушителем в прицеливании через оптический прицел |
+| `anm_shoot_jammed_sil` | Анимация выстрела с глушителем при клине |
+| `anm_shoot_aim_jammed_sil` | Анимация выстрела с глушителем при клине в прицеливании |
+| `anm_shoot_aim_scope_jammed_sil` | Анимация выстрела с глушителем при клине в прицеливании через оптический прицел |
+| `anm_shoot_empty_sil` | Анимация выстрела с глушителем при пустом магазине |
+| `anm_shoot_aim_empty_sil` | Анимация выстрела с глушителем при пустом магазине в прицеливании |
+| `anm_shoot_aim_scope_empty_sil` | Анимация выстрела с глушителем при пустом магазине в прицеливании через оптический прицел |
+| **Стрельба из ПГ** |----------|
+| `anm_shoot_g` | Анимация выстрела из ПГ |
+| `anm_shoot_aim_g` | Анимация выстрела из ПГ в прицеливании |
+| `anm_shoot_jammed_g` | Анимация выстрела из ПГ при клине |
+| `anm_shoot_aim_jammed_g` | Анимация выстрела из ПГ в прицеливании при клине |
+| `anm_shoot_empty_g` | Анимация выстрела из ПГ с пустым магазином |
+| `anm_shoot_aim_empty_g` | Анимация выстрела из ПГ с пустым магазином в прицеливании |
+| **Стрельба с неактивным ПГ** |----------|
+| `anm_shoot_w_gl` | Анимация выстрела с неактивным ПГ |
+| `anm_shoot_aim_w_gl` | Анимация выстрела в прицеливании с неактивным ПГ |
+| `anm_shoot_aim_scope_w_gl` | Анимация выстрела в прицеливании через оптический прицел с неактивным ПГ |
+| `anm_shoot_last_w_gl` | Анимация последнего выстрела с неактивным ПГ |
+| `anm_shoot_aim_last_w_gl` | Анимация последнего выстрела в прицеливании с неактивным ПГ |
+| `anm_shoot_aim_scope_last_w_gl` | Анимация последнего выстрела в прицеливании через оптический прицел с неактивным ПГ |
+| `anm_shoot_jammed_w_gl` | Анимация выстрела при клине с неактивным ПГ |
+| `anm_shoot_aim_jammed_w_gl` | Анимация выстрела при клине в прицеливании с неактивным ПГ |
+| `anm_shoot_aim_scope_jammed_w_gl` | Анимация выстрела при клине в прицеливании через оптический прицел с неактивным ПГ |
+| `anm_shoot_empty_w_gl` | Анимация выстрела при пустом магазине с неактивным ПГ |
+| `anm_shoot_aim_empty_w_gl` | Анимация выстрела при пустом магазине в прицеливании с неактивным ПГ |
+| `anm_shoot_aim_scope_empty_w_gl` | Анимация выстрела при пустом магазине в прицеливании через оптический прицел с неактивным ПГ |
+| `anm_shoot_sil_w_gl` | Анимация выстрела с глушителем с неактивным ПГ |
+| `anm_shoot_aim_sil_w_gl` | Анимация выстрела с глушителем в прицеливании с неактивным ПГ |
+| `anm_shoot_aim_scope_sil_w_gl` | Анимация выстрела с глушителем в прицеливании через оптический прицел с неактивным ПГ |
+| `anm_shoot_last_sil_w_gl` | Анимация последнего выстрела с глушителем с неактивным ПГ |
+| `anm_shoot_aim_last_sil_w_gl` | Анимация последнего выстрела с глушителем в прицеливании с неактивным ПГ |
+| `anm_shoot_aim_scope_last_sil_w_gl` | Анимация последнего выстрела с глушителем в прицеливании через оптический прицел с неактивным ПГ |
+| `anm_shoot_jammed_sil_w_gl` | Анимация выстрела с глушителем при клине с неактивным ПГ |
+| `anm_shoot_aim_jammed_sil_w_gl` | Анимация выстрела с глушителем при клине в прицеливании с неактивным ПГ |
+| `anm_shoot_aim_scope_jammed_sil_w_gl` | Анимация выстрела с глушителем при клине в прицеливании через оптический прицел с неактивным ПГ |
+| `anm_shoot_empty_sil_w_gl` | Анимация выстрела с глушителем при пустом магазине с неактивным ПГ |
+| `anm_shoot_aim_empty_sil_w_gl` | Анимация выстрела с глушителем при пустом магазине в прицеливании с неактивным ПГ |
+| `anm_shoot_aim_scope_empty_sil_w_gl` | Анимация выстрела с глушителем при пустом магазине в прицеливании через оптический прицел с неактивным ПГ |
+| **Анимации бездействия** |----------|
 | `anm_idle_aim_start` | Вход в режим прицеливания |
 | `anm_idle_aim_start_g` | Вход в режим прицеливания с активным ПГ |
 | `anm_idle_aim_start_w_gl` | Вход в режим прицеливания с неактивным ПГ |
@@ -559,24 +632,392 @@
 
 ## Настройка лазерного целеуказателя (ЛЦУ)
 
-| Параметр | Тип | Описание |
-|----------|-----|----------|
-| `laser_designator_status` | int | `0` - не поддерживается, `1` - встроенный, `2` - съемный |
-| `laser_attach_bone` | string | Кость для отображения присоединенного ЛЦУ |
-| `laserdot_attach_bone` | string | Кость - источник лазерного луча |
-| `laser_ray_bones` | string | Кость для отображения луча при включенном ЛЦУ |
+### Основная секция оружия
+
+| Параметр | Тип | Значение по умолчанию | Описание |
+|----------|-----|-----------------------|----------|
+| `laser_designator_status` | int | `0` | `0` - не поддерживается, `1` - встроенный, `2` - съемный |
+| `laser_attach_bone` | string | `wpn_laser` | Название кости для отображения присоединенного ЛЦУ |
+| `laserdot_attach_bone` | string | - | Название кости-источника лазерного луча |
+| `laser_ray_bones` | string | - | Название кости для отображения луча при включенном ЛЦУ |
+| `laserdot_attach_offset` | Fvector3 | `0.0, 0.0, 0.0` | Смещение источника света лазера по XYZ, относительно `laserdot_attach_bone` |
+| `laserdot_world_attach_offset` | Fvector3 | `0.0, 0.0, 0.0` | Смещение источника света лазера по XYZ, относительно `laserdot_attach_bone` для мировой модели |
+| `laser_designator_attach_sects` | string | - | Список подсекций аттачей ЛЦУ через запятую, доступных для этого оружия |
+| `laser_designator_attach_sect` | string | - | Подсекция аттача ЛЦУ в перманентном статусе для системы аттачей |
+| `laser_designator_name` | string | - | Секция аддона ЛЦУ **для перманентных аддонов** без системы аттачей |
+| `laser_designator_x` | int | 0 | Смещение иконки аддона ЛЦУ по X. **Для системы без аттачей и перманентных аддонов** |
+| `laser_designator_y` | int | 0 | Смещение иконки аддона ЛЦУ по Y. **Для системы без аттачей и перманентных аддонов** |
+| `laser_block_flashlight` | bool | false | Лазерный целеуказатель блокирует установку тактических фонарей. **Для системы без аттачей и перманентных аддонов** |
+
+### HUD-секция оружия
+
+| Параметр | Тип | Значение по умолчанию | Описание |
+|----------|-----|-----------------------|----------|
+| `laser_ray_bones` | string | - | Кость для отображения луча при включенном ЛЦУ |
+
+### Подсекции ЛЦУ
+
+| Параметр | Тип | Значение по умолчанию | Описание |
+|----------|-----|-----------------------|----------|
+| `laser_designator_name` | string | - | Секция аддона ЛЦУ с его параметрами |
+| `laser_designator_x` | int | 0 | Смещение иконки аддона ЛЦУ по X |
+| `laser_designator_y` | int | 0 | Смещение иконки аддона ЛЦУ по Y |
+| `block_flashlight` | bool | false | Блокирует установку тактических фонарей, если данный аддон установлен |
+| **Параметры для системы аттачей** |-----|-----------------------|----------|
+| `attach_hud_visual` | string | - | Путь до 3D модели аттача |
+| `attach_bone_hud` | string | - | Название кости оружия, к которой будет присоединён аттач |
+| `hud_attach_offset` | Fvector3 | `0.0, 0.0, 0.0` | Смещение аттача по XYZ, относительно `attach_bone_hud` для HUD |
+| `hud_attach_rotation` | Fvector3 | `0.0, 0.0, 0.0` | Поворот аттача по XYZ для HUD |
+| `world_attach_offset` | Fvector3 | `0.0, 0.0, 0.0` | Смещение аттача по XYZ, относительно `attach_bone_hud` для мировой модели |
+| `world_attach_rotation` | Fvector3 | `0.0, 0.0, 0.0` | Поворот аттача по XYZ для мировой модели |
+
+### Основная секция аддона ЛЦУ
+
+| Параметр | Тип | Значение по умолчанию | Описание |
+|----------|-----|-----------------------|----------|
+| `laser_light_section` | string | - | Секция с настройками освещения |
+
+## Примеры настроек
+
+### Оригинальная костевая система
+
+#### Для съёмных аддонов
+
+**Основная секция оружия:**
+
+```ini
+[wpn_beretta]
+laser_designator_status = 2
+laser_attach_bone = wpn_laser
+laserdot_attach_bone = wpn_laser
+laser_ray_bones = wpn_laser_ray
+laserdot_attach_offset = 0.03, -0.05, 0.1
+laserdot_world_attach_offset = 0.03, -0.05, 0.1
+laser_designator_name = wpn_beretta_laser_sect
+```
+
+**HUD-секция оружия:**
+
+```ini
+[wpn_beretta_hud]
+laser_ray_bones = wpn_laser_ray_hud ;; Если название отличается от мировой модели
+```
+
+**Подсекция лазерного целеуказателя:**
+
+```ini
+[wpn_beretta_laser_sect]
+laser_designator_name = wpn_addon_red_laser ;; Секция самого аддона
+laser_designator_x = 0
+laser_designator_y = 15
+```
+
+#### Для перманентных аддонов
+
+**Основная секция оружия:**
+
+```ini
+[wpn_beretta]
+laser_designator_status = 1
+laser_attach_bone = wpn_laser
+laserdot_attach_bone = wpn_laser
+laser_ray_bones = wpn_laser_ray
+laserdot_attach_offset = 0.03, -0.05, 0.1
+laserdot_world_attach_offset = 0.03, -0.05, 0.1
+laser_designator_name = wpn_addon_red_laser
+laser_designator_x = 0
+laser_designator_y = 15
+laser_block_flashlight = true
+```
+
+**HUD-секция оружия:**
+
+```ini
+[wpn_beretta_hud]
+laser_ray_bones = wpn_laser_ray_hud ;; Если название отличается от мировой модели
+```
+
+### Система аттачей
+
+#### Для съёмных аддонов
+
+**Основная секция оружия:**
+
+*Для одного ЛЦУ*
+
+```ini
+[wpn_beretta]
+laser_designator_status = 2
+laser_designator_attach_sect = beretta_laser_attach
+laser_attach_bone = barrel_silencer
+laserdot_attach_bone = wpn_laser
+laserdot_attach_offset = 0.03, -0.05, 0.1
+laserdot_world_attach_offset = 0.03, -0.05, 0.1
+```
+
+*Для оружия с несколькими доступными ЛЦУ*
+
+```ini
+[wpn_beretta]
+laser_designator_status = 2
+laser_designator_attach_sects = beretta_laser_ncstar_blue_laser_attach, beretta_pistol_laser_red_attach
+laser_attach_bone = barrel_silencer
+laserdot_attach_bone = wpn_laser
+laserdot_attach_offset = 0.03, -0.05, 0.1
+laserdot_world_attach_offset = 0.03, -0.05, 0.1
+```
+
+**Подсекция лазерного целеуказателя:**
+
+```ini
+[beretta_laser_attach]
+laser_designator_name = wpn_addon_red_laser ;; Секция самого аддона
+laser_designator_x = 0
+laser_designator_y = 15
+
+block_flashlight = true
+
+attach_hud_visual = mfs_team\dynamics\weapons\attaches\pistol_laser_default.ogf 
+attach_bone_hud = wpn_body 
+hud_attach_offset = -0.005800, 0.036700, 0.186800
+hud_attach_rotation = 0.000000, 0.000000, 0.000000
+world_attach_offset = -0.000800, -0.038300, 0.106800
+world_attach_rotation = 0.000000, 0.000000, 0.000000
+```
+
+#### Для перманентных аддонов
+
+**Основная секция оружия:**
+
+```ini
+[wpn_beretta]
+laser_designator_status = 1
+laser_designator_attach_sect = beretta_laser_attach
+laser_attach_bone = barrel_silencer
+laserdot_attach_bone = wpn_laser
+laserdot_attach_offset = 0.03, -0.05, 0.1
+laserdot_world_attach_offset = 0.03, -0.05, 0.1
+```
+
+**Подсекция лазерного целеуказателя:**
+
+```ini
+[beretta_laser_attach]
+laser_designator_name = wpn_addon_red_laser ;; Секция самого аддона
+laser_designator_x = 0
+laser_designator_y = 15
+
+block_flashlight = true
+
+attach_hud_visual = mfs_team\dynamics\weapons\attaches\pistol_laser_default.ogf 
+attach_bone_hud = wpn_body 
+hud_attach_offset = -0.005800, 0.036700, 0.186800
+hud_attach_rotation = 0.000000, 0.000000, 0.000000
+world_attach_offset = -0.000800, -0.038300, 0.106800
+world_attach_rotation = 0.000000, 0.000000, 0.000000
+```
+
+### Апгрейды
+Оружие может получать поддержку ЛЦУ через апгрейды в конфигурационных файлах.
 
 ## Настройка тактического фонаря
 
-| Параметр | Тип | Описание |
-|----------|-----|----------|
-| `tactical_torch_status` | int | `0` - не поддерживается, `1` - встроенный, `2` - съемный |
-| `torch_attach_bone` | string | Кость крепления фонаря |
-| `torch_cone_bones` | string | Кость отображения светового конуса |
-| `torch_light_bone` | string | Кость - источник света фонаря |
+### Основная секция оружия
 
-## Апгрейды
-Оружие может получать поддержку ЛЦУ/фонарей через апгрейды в конфигурационных файлах.
+| Параметр | Тип | Значение по умолчанию | Описание |
+|----------|-----|-----------------------|----------|
+| `tactical_torch_status` | int | `0` | `0` - не поддерживается, `1` - встроенный, `2` - съемный |
+| `torch_attach_bone` | string | `wpn_torch` | Название кости для отображения присоединенного фонаря |
+| `torch_light_bone` | string | - | Название кости-источника света фонаря |
+| `torch_cone_bones` | string | - | Название кости для отображения конуса света при включенном фонаря |
+| `torch_attach_offset` | Fvector3 | `0.0, 0.0, 0.0` | Смещение источника света фонаря по XYZ, относительно `torch_light_bone` |
+| `torch_omni_attach_offset` | Fvector3 | `0.0, 0.0, 0.0` | Смещение источника **omnipart** света фонаря по XYZ, относительно `torch_light_bone` |
+| `torch_world_attach_offset` | Fvector3 | `0.0, 0.0, 0.0` | Смещение источника света фонаря по XYZ, относительно `torch_light_bone` для мировой модели |
+| `torch_omni_world_attach_offset` | Fvector3 | `0.0, 0.0, 0.0` | Смещение источника **omnipart** света фонаря по XYZ, относительно `torch_light_bone` для мировой модели |
+| `tactical_torch_attach_sects` | string | - | Список подсекций аттачей фонарей через запятую, доступных для этого оружия |
+| `tactical_torch_attach_sect` | string | - | Подсекция аттача фонаря в перманентном статусе для системы аттачей |
+| `tactical_torch_name` | string | - | Секция аддона фонаря **для перманентных аддонов** без системы аттачей |
+| `tactical_torch_x` | int | 0 | Смещение иконки аддона фонаря по X. **Для системы без аттачей и перманентных аддонов** |
+| `tactical_torch_y` | int | 0 | Смещение иконки аддона фонаря по Y. **Для системы без аттачей и перманентных аддонов** |
+| `flashlight_block_laser` | bool | false | Тактический фонарь блокирует установку лазерных целеуказателей. **Для системы без аттачей и перманентных аддонов** |
+
+### HUD-секция оружия
+
+| Параметр | Тип | Значение по умолчанию | Описание |
+|----------|-----|-----------------------|----------|
+| `torch_cone_bones` | string | - | Название кости для отображения конуса света при включенном фонаря для HUD. Если худовая кость отличается |
+
+### Подсекции тактических фонарей
+
+| Параметр | Тип | Значение по умолчанию | Описание |
+|----------|-----|-----------------------|----------|
+| `tactical_torch_name` | string | - | Секция аддона фонаря с его параметрами |
+| `tactical_torch_x` | int | 0 | Смещение иконки аддона фонаря по X |
+| `tactical_torch_y` | int | 0 | Смещение иконки аддона фонаря по Y |
+| `block_laser` | bool | false | Блокирует установку лазерных целеуказателей, если данный аддон установлен |
+| **Параметры для системы аттачей** |-----|-----------------------|----------|
+| `attach_hud_visual` | string | - | Путь до 3D модели аттача |
+| `attach_bone_hud` | string | - | Название кости оружия, к которой будет присоединён аттач |
+| `hud_attach_offset` | Fvector3 | `0.0, 0.0, 0.0` | Смещение аттача по XYZ, относительно `attach_bone_hud` для HUD |
+| `hud_attach_rotation` | Fvector3 | `0.0, 0.0, 0.0` | Поворот аттача по XYZ для HUD |
+| `world_attach_offset` | Fvector3 | `0.0, 0.0, 0.0` | Смещение аттача по XYZ, относительно `attach_bone_hud` для мировой модели |
+| `world_attach_rotation` | Fvector3 | `0.0, 0.0, 0.0` | Поворот аттача по XYZ для мировой модели |
+
+### Основная секция аддона фонаря
+
+| Параметр | Тип | Значение по умолчанию | Описание |
+|----------|-----|-----------------------|----------|
+| `flashlight_section` | string | - | Секция с настройками освещения |
+
+## Примеры настроек
+
+### Оригинальная костевая система
+
+#### Для съёмных аддонов
+
+**Основная секция оружия:**
+
+```ini
+[wpn_beretta]
+tactical_torch_status = 2
+torch_attach_bone = wpn_torch
+torch_light_bone = wpn_torch
+torch_cone_bones = wpn_torch_cone
+torch_attach_offset = 0.03, -0.05, 0.1
+torch_omni_attach_offset = 0.03, -0.05, 0.1
+torch_world_attach_offset = 0.03, -0.05, 0.1
+torch_omni_world_attach_offset = 0.03, -0.05, 0.1
+tactical_torch_name = wpn_beretta_torch_sect
+```
+
+**HUD-секция оружия:**
+
+```ini
+[wpn_beretta_hud]
+torch_attach_bone = wpn_torch_cone_hud ;; Если название отличается от мировой модели
+```
+
+**Подсекция лазерного целеуказателя:**
+
+```ini
+[wpn_beretta_torch_sect]
+tactical_torch_name = wpn_addon_flashlight ;; Секция самого аддона
+tactical_torch_x = 0
+tactical_torch_y = 15
+```
+
+#### Для перманентных аддонов
+
+**Основная секция оружия:**
+
+```ini
+[wpn_beretta]
+tactical_torch_status = 1
+torch_attach_bone = wpn_torch
+torch_light_bone = wpn_torch
+torch_cone_bones = wpn_torch_cone
+torch_attach_offset = 0.03, -0.05, 0.1
+torch_omni_attach_offset = 0.03, -0.05, 0.1
+torch_world_attach_offset = 0.03, -0.05, 0.1
+torch_omni_world_attach_offset = 0.03, -0.05, 0.1
+tactical_torch_name = wpn_addon_flashlight
+tactical_torch_x = 0
+tactical_torch_y = 15
+flashlight_block_laser = true
+```
+
+**HUD-секция оружия:**
+
+```ini
+[wpn_beretta_hud]
+torch_cone_bones = wpn_torch_cone_hud ;; Если название отличается от мировой модели
+```
+
+### Система аттачей
+
+#### Для съёмных аддонов
+
+**Основная секция оружия:**
+
+*Для одного фонаря*
+
+```ini
+[wpn_beretta]
+tactical_torch_status = 2
+tactical_torch_attach_sect = beretta_flashlight_attach
+torch_attach_bone = barrel_silencer
+torch_attach_offset = 0.03, -0.05, 0.1
+torch_omni_attach_offset = 0.03, -0.05, 0.1
+torch_world_attach_offset = 0.03, -0.05, 0.1
+torch_omni_world_attach_offset = 0.03, -0.05, 0.1
+```
+
+*Для оружия с несколькими доступными фоанарями*
+
+```ini
+[wpn_beretta]
+tactical_torch_status = 2
+tactical_torch_attach_sects = beretta_flashlight_surefire_xc1_attach, beretta_flashlight_steiner_las_tac_2_attach, beretta_flashlight_zenit_kleh_2u_attach
+torch_attach_bone = barrel_silencer
+torch_attach_offset = 0.03, -0.05, 0.1
+torch_omni_attach_offset = 0.03, -0.05, 0.1
+torch_world_attach_offset = 0.03, -0.05, 0.1
+torch_omni_world_attach_offset = 0.03, -0.05, 0.1
+```
+
+**Подсекция тактического фонаря:**
+
+```ini
+[beretta_flashlight_attach]
+tactical_torch_name = wpn_addon_flashlight ;; Секция самого аддона
+tactical_torch_x = 0
+tactical_torch_y = 15
+
+block_laser = true
+
+attach_hud_visual = mfs_team\dynamics\weapons\attaches\pistol_flashlight_default.ogf 
+attach_bone_hud = wpn_body 
+hud_attach_offset = -0.005800, 0.036700, 0.186800
+hud_attach_rotation = 0.000000, 0.000000, 0.000000
+world_attach_offset = -0.000800, -0.038300, 0.106800
+world_attach_rotation = 0.000000, 0.000000, 0.000000
+```
+
+#### Для перманентных аддонов
+
+**Основная секция оружия:**
+
+```ini
+[wpn_beretta]
+tactical_torch_status = 1
+tactical_torch_attach_sect = beretta_flashlight_attach
+torch_attach_bone = barrel_silencer
+torch_attach_offset = 0.03, -0.05, 0.1
+torch_omni_attach_offset = 0.03, -0.05, 0.1
+torch_world_attach_offset = 0.03, -0.05, 0.1
+torch_omni_world_attach_offset = 0.03, -0.05, 0.1
+```
+
+**Подсекция тактического фонаря:**
+
+```ini
+[beretta_flashlight_attach]
+tactical_torch_name = wpn_addon_flashlight ;; Секция самого аддона
+tactical_torch_x = 0
+tactical_torch_y = 15
+
+block_laser = true
+
+attach_hud_visual = mfs_team\dynamics\weapons\attaches\pistol_flashlight_default.ogf 
+attach_bone_hud = wpn_body 
+hud_attach_offset = -0.005800, 0.036700, 0.186800
+hud_attach_rotation = 0.000000, 0.000000, 0.000000
+world_attach_offset = -0.000800, -0.038300, 0.106800
+world_attach_rotation = 0.000000, 0.000000, 0.000000
+```
+
+### Апгрейды
+Оружие может получать поддержку фонарей через апгрейды в конфигурационных файлах.
 
 # Настройка скорости звука в оружии
 
@@ -607,7 +1048,7 @@
 
 | Параметр | Тип | Значения | Описание |
 |----------|-----|----------|----------|
-| `enable_alternative_aim` | bool | true/false | Включение/отключение альтернативного прицеливания (через мушку при установленной оптике) |
+| `enable_alternative_aim` | bool | true/false | Включение/отключение альтернативного прицеливания глобально (через мушку при установленной оптике). |
 | `cur_scope_aim_offsets` | bool | true/false | Включение/отключение оффсетов с прицела. Если не указано, устанавливается значение переменной `enable_alternative_aim` |
 
 ## Параметры в HUD-секции оружия
@@ -652,7 +1093,7 @@
 
 | Параметр | Тип | Описание |
 |----------|-----|----------|
-| `enable_alternative_aim` | bool | Вкл.\выкл. альтернативное прицеливание для конкретного прицела. Если параметр включен - переменные, перечисленные ниже обязательны к добавлению. По умолчанию - false |
+| `enable_alternative_aim` | bool | Вкл.\выкл. альтернативное прицеливание для конкретного прицела. Перезаписывает значение из секции оружия. Если параметр включен - переменные, перечисленные ниже обязательны к добавлению. По умолчанию - false |
 | `cur_scope_aim_offsets` | bool | Вкл.\выкл. оффсеты с прицела. Если не указано, устанавливается значение переменной `enable_alternative_aim` |
 | `aim_hud_offset_pos` | Fvector3 | Положение оружия по XYZ в режиме прицеливания. Если не указан - будет использовать из секции HUD-а оружия |
 | `aim_hud_offset_rot` | Fvector3 | Поворот оружия по XYZ в режиме прицеливания. Если не указан - будет использовать из секции HUD-а оружия |
@@ -877,7 +1318,170 @@ scope_x2.7_ak74_attach_sect = имя_секции
 
 Аналогичные параметры используются для системы прицелов из STCoP
 
-# Специализированне секции прицелов
+## Настройка лазерных целеуказателей
+
+### 1. Встроенные ЛЦУ
+
+**Основная секция оружия:**
+
+```ini
+[wpn_beretta]
+laser_designator_status = 1
+laser_designator_attach_sect = beretta_laser_attach
+laser_attach_bone = barrel_silencer
+laserdot_attach_bone = wpn_laser
+laserdot_attach_offset = 0.03, -0.05, 0.1
+laserdot_world_attach_offset = 0.03, -0.05, 0.1
+```
+
+**Секция аттача:**
+
+```ini
+[beretta_laser_attach]
+laser_designator_name = wpn_addon_red_laser ;; Секция самого аддона
+laser_designator_x = 0
+laser_designator_y = 15
+
+block_flashlight = true
+
+attach_hud_visual = mfs_team\dynamics\weapons\attaches\pistol_laser_default.ogf 
+attach_bone_hud = wpn_body 
+hud_attach_offset = -0.005800, 0.036700, 0.186800
+hud_attach_rotation = 0.000000, 0.000000, 0.000000
+world_attach_offset = -0.000800, -0.038300, 0.106800
+world_attach_rotation = 0.000000, 0.000000, 0.000000
+```
+
+### 2. Присоединяемые ЛЦУ
+
+**Основная секция оружия:**
+
+*Для одного ЛЦУ*
+
+```ini
+[wpn_beretta]
+laser_designator_status = 2
+laser_designator_attach_sect = beretta_laser_attach
+laser_attach_bone = barrel_silencer
+laserdot_attach_bone = wpn_laser
+laserdot_attach_offset = 0.03, -0.05, 0.1
+laserdot_world_attach_offset = 0.03, -0.05, 0.1
+```
+
+*Для оружия с несколькими доступными ЛЦУ*
+
+```ini
+[wpn_beretta]
+laser_designator_status = 2
+laser_designator_attach_sects = beretta_laser_ncstar_blue_laser_attach, beretta_pistol_laser_red_attach
+laser_attach_bone = barrel_silencer
+laserdot_attach_bone = wpn_laser
+laserdot_attach_offset = 0.03, -0.05, 0.1
+laserdot_world_attach_offset = 0.03, -0.05, 0.1
+```
+
+**Для каждого ЛЦУ создать аналогичные секции:**
+
+```ini
+[beretta_laser_ncstar_blue_laser_attach]
+laser_designator_name = wpn_addon_red_laser ;; Секция самого аддона
+laser_designator_x = 0
+laser_designator_y = 15
+
+block_flashlight = true
+
+attach_hud_visual = mfs_team\dynamics\weapons\attaches\pistol_laser_default.ogf 
+attach_bone_hud = wpn_body 
+hud_attach_offset = -0.005800, 0.036700, 0.186800
+hud_attach_rotation = 0.000000, 0.000000, 0.000000
+world_attach_offset = -0.000800, -0.038300, 0.106800
+world_attach_rotation = 0.000000, 0.000000, 0.000000
+```
+
+## Настройка тактических фонарей
+
+### 1. Встроенные фонари
+
+**Основная секция оружия:**
+
+```ini
+[wpn_beretta]
+tactical_torch_status = 1
+tactical_torch_attach_sect = beretta_flashlight_attach
+torch_attach_bone = barrel_silencer
+torch_attach_offset = 0.03, -0.05, 0.1
+torch_omni_attach_offset = 0.03, -0.05, 0.1
+torch_world_attach_offset = 0.03, -0.05, 0.1
+torch_omni_world_attach_offset = 0.03, -0.05, 0.1
+```
+
+**Секция аттача:**
+
+```ini
+[beretta_flashlight_attach]
+tactical_torch_name = wpn_addon_flashlight ;; Секция самого аддона
+tactical_torch_x = 0
+tactical_torch_y = 15
+
+block_laser = true
+
+attach_hud_visual = mfs_team\dynamics\weapons\attaches\pistol_flashlight_default.ogf 
+attach_bone_hud = wpn_body 
+hud_attach_offset = -0.005800, 0.036700, 0.186800
+hud_attach_rotation = 0.000000, 0.000000, 0.000000
+world_attach_offset = -0.000800, -0.038300, 0.106800
+world_attach_rotation = 0.000000, 0.000000, 0.000000
+```
+
+### 2. Присоединяемые фонари
+
+**Основная секция оружия:**
+
+*Для одного фонаря*
+
+```ini
+[wpn_beretta]
+tactical_torch_status = 2
+tactical_torch_attach_sect = beretta_flashlight_attach
+torch_attach_bone = barrel_silencer
+torch_attach_offset = 0.03, -0.05, 0.1
+torch_omni_attach_offset = 0.03, -0.05, 0.1
+torch_world_attach_offset = 0.03, -0.05, 0.1
+torch_omni_world_attach_offset = 0.03, -0.05, 0.1
+```
+
+*Для оружия с несколькими доступными фонарями*
+
+```ini
+[wpn_beretta]
+tactical_torch_status = 2
+tactical_torch_attach_sects = beretta_flashlight_surefire_xc1_attach, beretta_flashlight_steiner_las_tac_2_attach, beretta_flashlight_zenit_kleh_2u_attach
+torch_attach_bone = barrel_silencer
+torch_attach_offset = 0.03, -0.05, 0.1
+torch_omni_attach_offset = 0.03, -0.05, 0.1
+torch_world_attach_offset = 0.03, -0.05, 0.1
+torch_omni_world_attach_offset = 0.03, -0.05, 0.1
+```
+
+**Для каждого фонаря создать аналогичные секции:**
+
+```ini
+[beretta_flashlight_surefire_xc1_attach]
+tactical_torch_name = wpn_addon_flashlight ;; Секция самого аддона
+tactical_torch_x = 0
+tactical_torch_y = 15
+
+block_laser = true
+
+attach_hud_visual = mfs_team\dynamics\weapons\attaches\pistol_flashlight_default.ogf 
+attach_bone_hud = wpn_body 
+hud_attach_offset = -0.005800, 0.036700, 0.186800
+hud_attach_rotation = 0.000000, 0.000000, 0.000000
+world_attach_offset = -0.000800, -0.038300, 0.106800
+world_attach_rotation = 0.000000, 0.000000, 0.000000
+```
+
+# Специализированные секции прицелов
 
 ## Описание
 Внутренние секции с настройками прицела конкретно для этого оружия.
@@ -1429,9 +2033,55 @@ snd_explosion = weapons\wpn_samopal\explosion
 
 ---
 
+# Визуальное отображение пуль в магазине оружия
+
+## Описание
+Реализована система визуального отображения количества патронов в магазине непосредственно на модели оружия. Пули динамически скрываются и появляются на костях оружия в соответствии с текущим количеством боеприпасов в магазине, обеспечивая визуальную обратную связь игроку.
+
+## Конфигурация оружия
+
+### Кости пуль
+
+В секции оружия необходимо прописать параметр:
+```ltx
+bullet_bones = bullet9, bullet8, bullet7, bullet6, bullet5, bullet4, bullet3, bullet2, bullet1
+```
+
+**Важно:** Кости должны быть перечислены в порядке от нижней (первой скрывающейся) к верхней (последней скрывающейся) пули в магазине.
+
+### Кости пружины
+
+Система поддерживает визуализацию пружины магазина:
+- Кости должны называться по шаблону: `prujina1`, `prujina2`, `prujina3` и т.д.
+- При скрытии кости пули `bullet1` - отображается кость пружины `prujina1`
+- Логика работы обратная пулям: пружины показываются по мере расходования патронов
+
+## Анимационная составляющая
+
+### Моушн-маркер
+
+Для корректной работы системы необходимо добавить специальную моушн-марку на анимации перезарядки:
+- Марка: `pistol_reload`
+- Размещается на анимациях замены магазина (рук)
+- Обеспечивает синхронизацию визуального отображения пуль при смене магазина
+
+## Принцип работы
+1. Система отслеживает текущее количество патронов в магазине
+2. В соответствии с этим значением скрываются/отображаются соответствующие кости пуль
+3. При перезарядке происходит сброс и пересчёт состояния костей в соответствии с новым магазином
+
+## Требования к модели
+- Наличие костей пуль с именами по шаблону `bullet1`, `bullet2` и т.д.
+- Опционально: кости пружины с именами `prujina1`, `prujina2` и т.д.
+- Правильный порядок костей в иерархии модели
+
+---
+
 # См. также
 - [HUD-предметы](./HudItem)
 - [Маркеры анимаций](./MotionMarks)
+- [Лазерные целеуказатели](./LaserDesignators)
+- [Тактические фонари](./TacticalFlashlights)
 
 ---
 
