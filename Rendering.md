@@ -16,6 +16,7 @@ Advanced X-Ray использует модифицированный ренде�
 - [Низинный туман](./LowlandFog)
 - [Шейдерный ПНВ](./ShaderNVG)
 - [Advanced Emissive](./AdvancedEmissive)
+- [Северное сияние](./AdvancedAurora)
 
 ---
 

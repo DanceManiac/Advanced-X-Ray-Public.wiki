@@ -117,6 +117,7 @@
 | `cycle_down` | bool | Снижение скорострельности после двух выстрелов |
 | `indoor_sounds_enabled` | bool | Вкл.\выкл. использование звуков стрельбы в помещениях |
 | `misfire_bullet_remove` | bool | Удалять ли патрон при расклине. По умолчанию true |
+| `mag_click_start_round` | int | Количество патронов, при котором начинает расти громкость щелчка при выстреле. По умолчанию 0 (автоматический режим). |
 | **Для дробовиков** |-----| Оружие на классах `CWeaponShotgun` и `CWeaponAutomaticShotgun` |
 | `is_bolt_riffle` | bool | Является ли оружие болтовой винтовкой. Если параметр включен, при пустом магазине будет использоваться стандартная анимация полной перезарядки, без `tri_state_reload`. **Необходимо прописать параметры anm_reload_empty и snd_reload_empty.** По умолчанию false |
 | `only_tri_state_with_scope` | bool | В случае, если на болтовку повешен оптический прицел, будем всегда заряжать её по одному патрону через `tri_state_reload`. **Требует включения параметра `is_bolt_riffle`.** По умолчанию false |
@@ -642,6 +643,7 @@
 | `laser_ray_bones` | string | - | Название кости для отображения луча при включенном ЛЦУ |
 | `laserdot_attach_offset` | Fvector3 | `0.0, 0.0, 0.0` | Смещение источника света лазера по XYZ, относительно `laserdot_attach_bone` |
 | `laserdot_world_attach_offset` | Fvector3 | `0.0, 0.0, 0.0` | Смещение источника света лазера по XYZ, относительно `laserdot_attach_bone` для мировой модели |
+| `laserdot_attach_rot` | Fvector3 | `0.0, 0.0, 1.0` | Наклон источника света ЛЦУ по XYZ |
 | `laser_designator_attach_sects` | string | - | Список подсекций аттачей ЛЦУ через запятую, доступных для этого оружия |
 | `laser_designator_attach_sect` | string | - | Подсекция аттача ЛЦУ в перманентном статусе для системы аттачей |
 | `laser_designator_name` | string | - | Секция аддона ЛЦУ **для перманентных аддонов** без системы аттачей |
@@ -834,6 +836,7 @@ world_attach_rotation = 0.000000, 0.000000, 0.000000
 | `torch_omni_attach_offset` | Fvector3 | `0.0, 0.0, 0.0` | Смещение источника **omnipart** света фонаря по XYZ, относительно `torch_light_bone` |
 | `torch_world_attach_offset` | Fvector3 | `0.0, 0.0, 0.0` | Смещение источника света фонаря по XYZ, относительно `torch_light_bone` для мировой модели |
 | `torch_omni_world_attach_offset` | Fvector3 | `0.0, 0.0, 0.0` | Смещение источника **omnipart** света фонаря по XYZ, относительно `torch_light_bone` для мировой модели |
+| `torch_attach_rot` | Fvector3 | `0.0, 0.0, 1.0` | Наклон источника света фонаря по XYZ |
 | `tactical_torch_attach_sects` | string | - | Список подсекций аттачей фонарей через запятую, доступных для этого оружия |
 | `tactical_torch_attach_sect` | string | - | Подсекция аттача фонаря в перманентном статусе для системы аттачей |
 | `tactical_torch_name` | string | - | Секция аддона фонаря **для перманентных аддонов** без системы аттачей |

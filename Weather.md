@@ -17,6 +17,8 @@
 | `bloom_threshold`			  | float	  | Порог блума (Screen Space Shaders, необходимо включить чтение из погодных циклов) |
 | `bloom_exposure`			  | float	  | Экспозиция блума (Screen Space Shaders, необходимо включить чтение из погодных циклов) |
 | `bloom_sky_intensity`		  | float	  | Интенсивность неба (Screen Space Shaders, необходимо включить чтение из погодных циклов) |
+| `aurora_intensity`		  | float	  | Интенсивность эффекта северного сияния. `0.0-1.0` |
+| `aurora_color`			  | float	  | Цвет северного сияния по `RGB` |
 
 ---
 

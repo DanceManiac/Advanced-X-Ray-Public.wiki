@@ -7,33 +7,33 @@
 ## Активация и настройка
 
 ### Настройка интерфейса в XML
-Добавить в файлы интерфейса (`ui_actor_menu.xml` и\или `ui_actor_menu_16.xml`):
+Добавить в файлы интерфейса (`actor_menu.xml` и\или `actor_menu_16.xml`):
 
 ```xml
 <!-- Основные элементы быстрых слотов -->
-<quick_slot_highlight x="0" y="0" width="50" height="50">
-    <texture>ui_inGame2_quick_slot</texture>
+<quick_slot_highlight x="387" y="398" width="52" height="59" dx="64" stretch="1">
+	<texture>ui_inGame2_quick_item_highlighter</texture>
 </quick_slot_highlight>
 
 <!-- Текстовые метки слотов -->
-<quick_slot1_text x="10" y="10" width="30" height="20">
-    <text font="graffiti22" align="c">1</text>
+<quick_slot1_text x="386" y="446" width="14" height="13">
+	<text align="c" font="letterica16">quick_use_str_1</text>
 </quick_slot1_text>
 
-<quick_slot2_text x="60" y="10" width="30" height="20">
-    <text font="graffiti22" align="c">2</text> 
+<quick_slot2_text x="451" y="446" width="14" height="13">
+	<text align="c" font="letterica16">quick_use_str_2</text>
 </quick_slot2_text>
 
-<quick_slot3_text x="110" y="10" width="30" height="20">
-    <text font="graffiti22" align="c">3</text>
+<quick_slot3_text x="516" y="446" width="14" height="13">
+	<text align="c" font="letterica16">quick_use_str_3</text>
 </quick_slot3_text>
 
-<quick_slot4_text x="160" y="10" width="30" height="20">
-    <text font="graffiti22" align="c">4</text>
+<quick_slot4_text x="580" y="446" width="14" height="13">
+	<text align="c" font="letterica16">quick_use_str_4</text>
 </quick_slot4_text>
 
 <!-- Drag-drop список быстрых слотов -->
-<dragdrop_quick_slots x="0" y="0" width="200" height="50" cell_width="50" cell_height="50" cells_x="4" cells_y="1"/>
+<dragdrop_quick_slots x="398" y="407" width="227" height="41" cell_width="33" cell_height="41" a="0" rows_num="1" cols_num="4" cell_sp_x="32" cell_sp_y="0" custom_placement="1"/>
 ```
 
 ## Управление и использование

@@ -19,15 +19,20 @@
 | `use_filter` | bool | Требуется ли фильтр | - |
 | `max_filter_condition` | float | Максимальная чистота фильтра | 1.0 |
 | `filter_degradation_speed` | float | Скорость загрязнения фильтра | - |
+| `filter_protection_drops_instantly` | float | Вкл.\выкл. режим моментального падения защитных свойств, когда фильтр исчерпает свой ресурс | `false` |
 | `suitable_filters` | list | Совместимые фильтры (секции через запятую) | `antigas_filter` |
 
 ## Параметры восстановления
 
 | Параметр | Тип | Описание |
 |----------|-----|----------|
+| `thirst_restore_speed` | float | Влияние на жажду |
+| `intoxication_restore_speed` | float | Влияние на интоксикацию |
+| `sleepeness_restore_speed` | float | Влияние на сонливость |
 | `alcoholism_restore_speed` | float | Влияние на алкогольную зависимость |
-| `narcotism_restore_speed` | float | Влияние на наркозависимость |
-| `psy_health_restore_speed` | float | Восстановление пси-здоровья |
+| `narcotism_restore_speed` | float | Влияние на наркотическую зависимость |
+| `psy_health_restore_speed` | float | Влияние на пси-здоровье |
+| `frostbite_restore_speed` | float | Влияние на обморожение |
 
 ## Технические параметры
 
@@ -83,6 +88,9 @@ enable_second_helmet_slot = <bool> - вкл.\выкл. слот второго �
 **Примечания:**
 - Добавлена базовая секция шлема в ```outfit.ltx```.
 - Дальнейшая настройка слотов и самих шлемов в конфигах за разработчиками, которым этот функционал необходим.
+
+## См. также
+- [Фильтры противогазов](./HelmetFilters)
 
 ---
 
