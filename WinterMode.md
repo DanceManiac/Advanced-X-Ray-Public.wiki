@@ -1,6 +1,6 @@
 # Зимний режим
 
-**Автор:** @DanceManiac
+**Автор:** DanceManiac
 
 Зимний режим активируется в файле `mfs_adv_xr_params.ltx`.
 

@@ -1,6 +1,6 @@
 # Меню спавна ImGui
  
-**Автор:** @DanceManiac 
+**Автор:** DanceManiac 
 
 ## Обзор
 

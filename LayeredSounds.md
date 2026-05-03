@@ -1,8 +1,8 @@
 # Система многослойных звуков
 
-**Авторы:** [Anomaly (xray-monolith)](https://bitbucket.org/anomalymod/xray-monolith/src/master/)
-**Дополнительные улучшения:** @DanceManiac
-**Статус:** Активно
+> **Авторы:** [Anomaly (xray-monolith)](https://bitbucket.org/anomalymod/xray-monolith/src/master/)
+> **Дополнительные улучшения:** DanceManiac
+> **Статус:** Активно
 
 ## Описание
 Вместо прямого указания пути к звуку можно использовать секции со слоями.

@@ -1,8 +1,8 @@
 # Enhanced Shaders and Color Grading
 
-**Автор:** KennShade
-**Интеграция и улучшения:** @yohjimane, @DanceManiac
-**Статус:** Активно
+> **Автор:** KennShade
+> **Интеграция и улучшения:** yohjimane, DanceManiac
+> **Статус:** Активно
 
 ## Описание
 **Enhanced Shaders and Color Grading** — это комплексный графический мод для S.T.A.L.K.E.R. Anomaly, интегрированный в Advanced X-Ray. Аддон перерабатывает систему освещения и постобработки движка X-Ray, добавляя современные техники рендеринга и расширенные возможности настройки визуала.

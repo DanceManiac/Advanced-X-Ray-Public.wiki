@@ -137,7 +137,7 @@
 
 ### Дополнительно:
 - Исходные HQ-атласы:  
-  `Game/Raw/*.tga` (Автор: @Hrusteckiy)
+  `Game/Raw/*.tga` (Автор: Hrusteckiy)
 - Гайд по редактированию:  
   [Правильная работа с атласами иконок](https://www.amk-team.ru/forum/topic/14734-pravilnaja-rabota-s-atlasami-ikonok/)
 

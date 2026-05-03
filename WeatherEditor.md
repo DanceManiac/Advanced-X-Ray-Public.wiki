@@ -1,6 +1,6 @@
 # Редактор погоды
 
-**Авторы:** @Abramcumner, @Dance Maniac
+> **Авторы:** Abramcumner, DanceManiac
 
 ## Активация
 Для открытия редактора необходимо вызвать окно ImGui и выбрать вкладку "Weather Editor".
