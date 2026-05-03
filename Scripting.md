@@ -486,6 +486,53 @@ end
 - Перезагружает все связанные анимации и параметры урона
 - Работает только для объектов класса CBaseMonster
 
+# Экспорт класса контейнера артефактов в Lua
+
+**Методы работы с классом:**
+
+```lua
+-- Получить вместительность контейнера:
+local size = container:get_container_size()
+```
+
+```lua
+-- Установить вместительность контейнера:
+container:set_container_size(5)
+```
+
+```lua
+-- Проверка наличия\отсутствия места в контейнере:
+if container:is_full() then
+    print("Artefact container is full")
+else
+    print("Artefact container is empty")
+end
+```
+
+```lua
+-- Получение всех объектов артефактов внутри контейнера:
+local artefacts_obj_list = container:get_artefacts_inside()
+for artefact in artefacts_obj_list do
+    print("Artefact: " .. artefact:Name())
+end
+```
+
+```lua
+-- Положить объект артефакта в контейнер
+local artefact = level.object_by_name("af_medusa")
+container:put_artefact_to_container(artefact)
+```
+
+```lua
+-- Вытащить артефакт из контейнера (по объекту)
+container:take_artefact_from_container(artefact)
+```
+
+```lua
+-- Вытащить артефакт из контейнера (по секции)
+container:take_artefact_from_container("af_medusa")
+```
+
 # Скриптовый апдейтер стрельбы ГГ
 Функция `on_actor_shoot` в `mfs_functions.script` - если отсутствует, система игнорируется.
 

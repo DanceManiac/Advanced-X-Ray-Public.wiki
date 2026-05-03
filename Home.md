@@ -66,6 +66,7 @@
 - [Контейнеры артефактов](./ArtifactsContainers)
 - [Лазерные целеуказатели](./LaserDesignators)
 - [Тактические фонари](./TacticalFlashlights)
+- [Двуствольные дробовики](./WeaponDoubleBarrelShotgun)
 
 ### 7. Другое
 

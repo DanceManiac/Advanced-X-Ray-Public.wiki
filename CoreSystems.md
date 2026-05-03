@@ -723,6 +723,20 @@ $mod_dir$ = false| false| $fs_root$| addons\
 - Визуализации зон воздействия различных эффектов
 - Настройки параметров источников света и звука
 
+# Новые методы HudSound
+
+**Метод управления громкостью:**
+
+```cpp
+void SetVolume(LPCSTR alias, float volume);
+```
+
+**Метод управления частотой:**
+
+```cpp
+void SetFreq(LPCSTR alias, float volume);
+```
+
 ---
 
 [◄ На главную](./Home)

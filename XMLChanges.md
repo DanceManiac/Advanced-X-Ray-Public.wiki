@@ -656,6 +656,477 @@ wpn_sig220 = 1
 </alt_aim_switched>
 ```
 
+# Опциональная движковая панель компаса
+
+> **Авторы:** DanceManiac
+> **Статус:** Активно
+
+## Описание
+Горизонтальный компас, работающий на уровне движка, выступающий в качестве альтернативы миникарте. Поддерживает отображение различных типов точек интереса (NPC, квесты, тайники и др.), показывает направления на объекты с цветовой и текстурной дифференциацией, а также отображает расстояние и название ближайшей важной точки.
+Класс основан на наработках Lua-аналога от joye-ramone.
+
+## Включение и отключение
+
+Управление отображением миникарты и компаса осуществляется в конфигурационном файле `mfs_adv_xr_params.ltx` (или аналогичном файле пользовательских настроек).
+
+```ini
+[ui_settings]
+enable_mini_map = true      ; Включение миникарты (по умолчанию true)
+enable_compass_panel = false ; Включение горизонтального компаса (по умолчанию false)
+```
+
+> **Рекомендация:** При включённом компасе миникарту рекомендуется отключить.
+
+## Конфигурация интерфейса
+
+Визуальное оформление компаса задаётся в файле `ui_axr_compass.xml`, расположенном в `configs/ui`.
+
+### Корневой элемент: `<compass_panel>`
+
+| Атрибут | Тип | По умолчанию | Описание |
+|---------|-----|--------------|----------|
+| `enabled` | `int` (0/1) | 1 | Глобальное включение компаса (при 0 компас не инициализируется) |
+
+### Секция `<compass_panel:background>`
+
+Фон панели компаса. Инициализируется как статический элемент.
+
+### Секция `<compass_panel:points_frame>`
+
+Рамка-контейнер для отображения всех точек и направлений. Определяет область отсечения.
+
+| Атрибут | Тип | По умолчанию | Описание |
+|---------|-----|--------------|----------|
+| `points_width` | `float` | 12.0 | Ширина текстур точек (пиксели) |
+| `points_height` | `float` | 12.0 | Высота текстур точек (пиксели) |
+| `full_visibility_dist` | `float` | 25.0 | Дистанция полной видимости точки |
+| `max_visible_dist` | `float` | 50.0 | Дистанция начала появления точки |
+| `best_point_angle` | `float` | 25.0 | Угол от центра камеры (градусы), при котором точка считается выбранной для отображения информации |
+
+### Секция `<compass_panel:compass>`
+
+Отображает собственно компас.
+
+### Секция `<compass_panel:danger_panel>` (опционально)
+
+Панель опасностей. В разработке.
+
+### Секция `<compass_panel:point_dist>` (опционально)
+
+Статический текст для отображения расстояния до лучшей точки. Текст центрируется автоматически.
+
+### Секция `<compass_panel:point_name>` (опционально)
+
+Статический текст для отображения названия лучшей точки. Текст центрируется автоматически.
+
+### Секция `<compass_panel:directions>` (опционально)
+
+Настройка отображения сторон света.
+
+| Атрибут | Тип | По умолчанию | Описание |
+|---------|-----|--------------|----------|
+| `offset_y` | `float` | 25.0 | Вертикальное смещение для всех направлений |
+| `fade_near` | `float` | 0.15 | Граница затухания текста у краёв панели (в долях ширины) |
+
+**Дочерние элементы:** `north`, `northeast`, `east`, `southeast`, `south`, `southwest`, `west`, `northwest`
+
+| Атрибут | Тип | По умолчанию | Описание |
+|---------|-----|--------------|----------|
+| `enabled` | `int` (0/1) | 1 | Отображение направления |
+| `str_id` | `string` | `ui_st_compass_n`, `ui_st_compass_ne` и т.д. | Ключ локализации |
+| `angle` | `float` | 0, 45, 90... | Угол направления в градусах |
+| `offset_y` | `float` | — | Индивидуальное вертикальное смещение |
+| `color` | `Fvector` | 225, 255, 255 | Цвет текста (R,G,B) |
+| `font` | `string` | `letterica16` | Шрифт текста |
+
+> **Полный пример конфигурации:** `configs\ui\ui_axr_compass.xml`
+
+## Настройка точек (меток) на карте
+
+Для отображения точки в компасе необходимо явно разрешить это в конфигурации соответствующего спота. Настройки хранятся в файлах `ui_maps_spots_xxx.xml`.
+
+### Атрибут `compass_avail`
+
+Добавляется в ноду описания спота:
+
+```xml
+<enemy_location hint="enemy" no_offline="1" compass_avail="1">
+    <!-- ... -->
+</enemy_location>
+```
+
+| Атрибут | Тип | По умолчанию | Описание |
+|---------|-----|--------------|----------|
+| `compass_avail` | `int` (0/1) | 0 | Разрешает отображение точки на панели компаса |
+
+### Настройка внешнего вида точки
+
+Внешний вид точки для компаса настраивается в секции `mini_map`. Если параметры для компаса не указаны, используются параметры миникарты (`spot`). Можно задать отдельные настройки:
+
+```xml
+<enemy_location hint="enemy" no_offline="1" compass_avail="1">
+    <mini_map spot="enemy_mini_spot" compass_spot="enemy_compass_spot"/>
+</enemy_location>
+
+<enemy_compass_spot width="4" height="4" stretch="1" alignment="c">
+    <texture r="255" g="200" b="0">mfs_enemy_npc_dot</texture>
+</enemy_compass_spot>
+```
+
+## Принцип работы
+
+После настройки и включения компаса в `mfs_adv_xr_params.ltx` стандартная миникарта заменяется на горизонтальный компас, который отображает направления и ключевые точки в соответствии с заданными параметрами.
+
+---
+
+# Класс мульти-элементов
+
+> **Авторы:** DanceManiac
+> **Статус:** Активно
+
+## Описание
+Улучшенный аналог статиков с поддержкой опциональных шкал прогресса, шейпов, вывода значения и стрелок. Позволяет создавать сложные интерфейсные элементы в одном xml-узле.
+
+## Базовая структура
+
+```xml
+<my_multi_element x="16" y="660" width="24" height="41" stretch="1">
+    <!-- Содержимое -->
+</my_multi_element>
+```
+
+## Дочерние элементы
+
+### Текстура (основной статик)
+
+```xml
+<texture>ui_inGame2_multi_element</texture>
+```
+
+Если указан только этот элемент, поведение аналогично обычному статику.
+
+### Вывод значения (`<value>`)
+
+| Атрибут | Тип | Описание |
+|---------|-----|----------|
+| `x` | `int` | Координата X |
+| `y` | `int` | Координата Y |
+| `width` | `int` | Ширина |
+| `height` | `int` | Высота |
+| `magnitude` | `float` | Множитель значения (значение / magnitude = отображаемое число) |
+| `unit_str` | `string` | Ключ локализации единицы измерения |
+
+**Дочерний элемент `<text>`:**
+
+| Атрибут | Описание |
+|---------|----------|
+| `font` | Шрифт (например, `letterica16`) |
+| `color` | Цвет (например, `ui_6`) |
+| `vert_align` | Вертикальное выравнивание (`c` — центр) |
+
+**Пример:**
+```xml
+<value x="0" y="40" width="32" height="18" magnitude="100" unit_str="sec">
+    <text font="letterica16" color="ui_6" vert_align="c"/>
+</value>
+```
+
+### Прогресс-бар (`<progress_bar>`)
+
+| Атрибут | Тип | Описание |
+|---------|-----|----------|
+| `x` | `int` | Координата X |
+| `y` | `int` | Координата Y |
+| `width` | `int` | Ширина |
+| `height` | `int` | Высота |
+| `horz` | `int` (0/1) | Ориентация: 1 — горизонтальный, 0 — вертикальный |
+| `min` | `float` | Минимальное значение |
+| `max` | `float` | Максимальное значение |
+| `pos` | `float` | Начальная позиция |
+
+**Дочерний элемент `<progress>`:**
+
+| Атрибут | Описание |
+|---------|----------|
+| `stretch` | Растягивать ли текстуру |
+
+**Дочерний элемент `<texture>` внутри `<progress>`:**
+
+| Атрибут | Описание |
+|---------|----------|
+| `r, g, b` | Цвет текстуры |
+
+**Пример:**
+```xml
+<progress_bar x="0" y="-20" width="133" height="15" horz="1" min="0" max="1" pos="0">
+    <progress stretch="1">
+        <texture r="142" g="149" b="149">ui_inGame2_inventory_progress_bar</texture>
+    </progress>
+</progress_bar>
+```
+
+### Прогресс-шейп (`<progress_shape>`)
+
+Круговая шкала прогресса (например, радиальная).
+
+| Атрибут | Тип | Описание |
+|---------|-----|----------|
+| `x` | `int` | Координата X |
+| `y` | `int` | Координата Y |
+| `width` | `int` | Ширина |
+| `height` | `int` | Высота |
+| `sector_count` | `int` | Количество секторов (сегментов) |
+| `clockwise` | `int` (0/1) | Направление: 1 — по часовой стрелке |
+| `blend` | `int` (0/1) | Смешивание секторов |
+| `begin_angle` | `float` | Начальный угол (в оборотах, где 1 = 360°) |
+| `end_angle` | `float` | Конечный угол |
+
+**Пример:**
+```xml
+<progress_shape x="-30" y="-20" width="96" height="96" sector_count="36" clockwise="1" blend="0" begin_angle="0.75" end_angle="-0.75">
+    <texture>ui_hud2_rad01_progress</texture>
+</progress_shape>
+```
+
+### Стрелка (`<arrow>`)
+
+Аналог стрелочных индикаторов из Чистого Неба (радиусные приборы).
+
+| Атрибут | Тип | Описание |
+|---------|-----|----------|
+| `x` | `int` | Координата X |
+| `y` | `int` | Координата Y |
+| `width` | `int` | Ширина |
+| `height` | `int` | Высота |
+| `heading` | `int` (0/1) | 1 — направление указывает значение, 0 — противоположное |
+| `clockwise` | `int` (0/1) | Направление вращения |
+| `begin_angle` | `float` | Начальный угол |
+| `end_angle` | `float` | Конечный угол |
+| `ang_velocity` | `float` | Угловая скорость (чувствительность) |
+
+**Пример:**
+```xml
+<arrow x="8" y="-50" width="9" height="97" heading="1" clockwise="1" begin_angle="0.75" end_angle="-0.75" ang_velocity="0.75">
+    <texture a="255">ui_hud2_rad01_arrow</texture>
+</arrow>
+```
+
+### Тень стрелки (`<arrow_shadow>`)
+
+Используется совместно со стрелкой для создания эффекта тени. Атрибуты аналогичны `<arrow>`.
+
+**Пример:**
+```xml
+<arrow_shadow x="8" y="-50" width="9" height="97" heading="1" clockwise="1" begin_angle="0.75" end_angle="-0.8" ang_velocity="0.75">
+    <texture a="250">ui_hud2_rad01_arrow_shadow</texture>
+</arrow_shadow>
+```
+
+## Полный пример
+
+```xml
+<my_multi_element x="16" y="660" width="24" height="41" stretch="1">
+    <texture>ui_inGame2_multi_element</texture>
+    
+    <value x="0" y="40" width="32" height="18" magnitude="100" unit_str="sec">
+        <text font="letterica16" color="ui_6" vert_align="c"/>
+    </value>
+    
+    <progress_bar x="0" y="-20" width="133" height="15" horz="1" min="0" max="1" pos="0">
+        <progress stretch="1">
+            <texture r="142" g="149" b="149">ui_inGame2_inventory_progress_bar</texture>
+        </progress>
+    </progress_bar>
+    
+    <progress_shape x="-30" y="-20" width="96" height="96" sector_count="36" clockwise="1" blend="0" begin_angle="0.75" end_angle="-0.75">
+        <texture>ui_hud2_rad01_progress</texture>
+    </progress_shape>
+    
+    <arrow x="8" y="-50" width="9" height="97" heading="1" clockwise="1" begin_angle="0.75" end_angle="-0.75" ang_velocity="0.75">
+        <texture a="255">ui_hud2_rad01_arrow</texture>
+    </arrow>
+    
+    <arrow_shadow x="8" y="-50" width="9" height="97" heading="1" clockwise="1" begin_angle="0.75" end_angle="-0.8" ang_velocity="0.75">
+        <texture a="250">ui_hud2_rad01_arrow_shadow</texture>
+    </arrow_shadow>
+</my_multi_element>
+
+---
+
+# Индикаторы бустов на мульти-элементах
+
+> **Авторы:** DanceManiac
+> **Статус:** Активно
+
+## Описание
+
+Индикаторы бустов (пища, медикаменты) переработаны с использованием класса мульти-элементов. Теперь они поддерживают вывод времени действия в различных форматах: текстовое значение, прогресс-бар, круговой прогресс-шейп или стрелочный индикатор.
+
+## Базовая структура
+
+```xml
+<indicator_booster_health x="16" y="660" width="24" height="41" stretch="1">
+    <!-- Содержимое -->
+</indicator_booster_health>
+```
+
+Аналогичные индикаторы:
+
+- `indicator_booster_health` — индикатор эффектов здоровья
+- `indicator_booster_psy` — индикатор психостимуляторов
+- Другие бустеры по аналогии
+
+## Дочерние элементы
+
+### Текстура (основной статик)
+
+```xml
+<texture>ui_inGame2_multi_element</texture>
+```
+
+### Вывод значения (`<value>`)
+
+Отображает оставшееся время действия буста.
+
+| Атрибут | Тип | Описание |
+|---------|-----|----------|
+| `x` | `int` | Координата X |
+| `y` | `int` | Координата Y |
+| `width` | `int` | Ширина |
+| `height` | `int` | Высота |
+| `magnitude` | `float` | Множитель значения (значение / magnitude = отображаемое число) |
+| `unit_str` | `string` | Ключ локализации единицы измерения (например, `sec`) |
+
+**Дочерний элемент `<text>`:**
+
+| Атрибут | Описание |
+|---------|----------|
+| `font` | Шрифт (например, `letterica16`) |
+| `color` | Цвет (например, `ui_6`) |
+| `vert_align` | Вертикальное выравнивание (`c` — центр) |
+
+**Пример:**
+```xml
+<value x="0" y="40" width="32" height="18" magnitude="100" unit_str="sec">
+    <text font="letterica16" color="ui_6" vert_align="c"/>
+</value>
+```
+
+### Прогресс-бар (`<progress_bar>`)
+
+Линейная шкала оставшегося времени.
+
+| Атрибут | Тип | Описание |
+|---------|-----|----------|
+| `x` | `int` | Координата X |
+| `y` | `int` | Координата Y |
+| `width` | `int` | Ширина |
+| `height` | `int` | Высота |
+| `horz` | `int` (0/1) | Ориентация: 1 — горизонтальный, 0 — вертикальный |
+| `min` | `float` | Минимальное значение |
+| `max` | `float` | Максимальное значение |
+| `pos` | `float` | Начальная позиция |
+
+**Пример:**
+```xml
+<progress_bar x="0" y="-20" width="133" height="15" horz="1" min="0" max="1" pos="0">
+    <progress stretch="1">
+        <texture r="142" g="149" b="149">ui_inGame2_inventory_progress_bar</texture>
+    </progress>
+</progress_bar>
+```
+
+### Прогресс-шейп (`<progress_shape>`)
+
+Круговая шкала оставшегося времени.
+
+| Атрибут | Тип | Описание |
+|---------|-----|----------|
+| `x` | `int` | Координата X |
+| `y` | `int` | Координата Y |
+| `width` | `int` | Ширина |
+| `height` | `int` | Высота |
+| `sector_count` | `int` | Количество секторов |
+| `clockwise` | `int` (0/1) | Направление: 1 — по часовой стрелке |
+| `blend` | `int` (0/1) | Смешивание секторов |
+| `begin_angle` | `float` | Начальный угол (в оборотах) |
+| `end_angle` | `float` | Конечный угол |
+
+**Пример:**
+```xml
+<progress_shape x="-30" y="-20" width="96" height="96" sector_count="36" clockwise="1" blend="0" begin_angle="0.75" end_angle="-0.75">
+    <texture>ui_hud2_rad01_progress</texture>
+</progress_shape>
+```
+
+### Стрелка (`<arrow>`)
+
+Стрелочный индикатор (доступен для ЗП и ЧН).
+
+| Атрибут | Тип | Описание |
+|---------|-----|----------|
+| `x` | `int` | Координата X |
+| `y` | `int` | Координата Y |
+| `width` | `int` | Ширина |
+| `height` | `int` | Высота |
+| `heading` | `int` (0/1) | Направление стрелки |
+| `clockwise` | `int` (0/1) | Направление вращения |
+| `begin_angle` | `float` | Начальный угол |
+| `end_angle` | `float` | Конечный угол |
+| `ang_velocity` | `float` | Угловая скорость |
+
+**Пример:**
+```xml
+<arrow x="8" y="-50" width="9" height="97" heading="1" clockwise="1" begin_angle="0.75" end_angle="-0.75" ang_velocity="0.75">
+    <texture a="255">ui_hud2_rad01_arrow</texture>
+</arrow>
+```
+
+### Тень стрелки (`<arrow_shadow>`)
+
+Тень для стрелочного индикатора (доступна для ЗП и ЧН). Атрибуты аналогичны `<arrow>`.
+
+**Пример:**
+```xml
+<arrow_shadow x="8" y="-50" width="9" height="97" heading="1" clockwise="1" begin_angle="0.75" end_angle="-0.8" ang_velocity="0.75">
+    <texture a="250">ui_hud2_rad01_arrow_shadow</texture>
+</arrow_shadow>
+```
+
+## Полный пример
+
+```xml
+<indicator_booster_health x="16" y="660" width="24" height="41" stretch="1">
+    <texture>ui_inGame2_multi_element</texture>
+    
+    <value x="0" y="40" width="32" height="18" magnitude="100" unit_str="sec">
+        <text font="letterica16" color="ui_6" vert_align="c"/>
+    </value>
+    
+    <progress_bar x="0" y="-20" width="133" height="15" horz="1" min="0" max="1" pos="0">
+        <progress stretch="1">
+            <texture r="142" g="149" b="149">ui_inGame2_inventory_progress_bar</texture>
+        </progress>
+    </progress_bar>
+    
+    <progress_shape x="-30" y="-20" width="96" height="96" sector_count="36" clockwise="1" blend="0" begin_angle="0.75" end_angle="-0.75">
+        <texture>ui_hud2_rad01_progress</texture>
+    </progress_shape>
+    
+    <arrow x="8" y="-50" width="9" height="97" heading="1" clockwise="1" begin_angle="0.75" end_angle="-0.75" ang_velocity="0.75">
+        <texture a="255">ui_hud2_rad01_arrow</texture>
+    </arrow>
+    
+    <arrow_shadow x="8" y="-50" width="9" height="97" heading="1" clockwise="1" begin_angle="0.75" end_angle="-0.8" ang_velocity="0.75">
+        <texture a="250">ui_hud2_rad01_arrow_shadow</texture>
+    </arrow_shadow>
+</indicator_booster_health>
+```
+
+## Примечание
+
+Стрелочные индикаторы (`arrow` и `arrow_shadow`) доступны только в версиях для Зова Припяти и Чистого Неба. В Тень Чернобыля используется только прогресс-бар и текстовое значение.
+
 ---
 
 [◄ На главную](./Home)
