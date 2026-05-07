@@ -1868,7 +1868,7 @@ https://youtu.be/Xm54ZsYtV7k
 - Обновлен README.md
 - \[SoC]: Фикс сборки Debug
 
-### Версия [3.4.46](https://github.com/DanceManiac/Advanced-X-Ray-Public/releases/tag/3.4.46)
+### Версия [3.4.50](https://github.com/DanceManiac/Advanced-X-Ray-Public/releases/tag/3.4.50)
 
 - Налажена поддержка старых процессоров по типу Intel Pentium N3540
 - Снижена дефолтная сила карт нормалей для статических объектов
